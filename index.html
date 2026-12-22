@@ -38,6 +38,18 @@
     line-height: 1.45;
   }
 
+  /* إخفاء أزرار التحكم في وضع المشاهدة فقط */
+  body.readonly .add-row,
+  body.readonly #addPaymentCard,
+  body.readonly .edit-btn,
+  body.readonly .del-btn,
+  body.readonly #resetBtn {
+    display: none !important;
+  }
+  body.readonly .item-main {
+    pointer-events: none;
+  }
+
   header {
     position: sticky; top: 0; z-index: 30;
     background: linear-gradient(135deg, #0d9488 0%, #0f766e 60%, #115e59 100%);
@@ -46,12 +58,19 @@
     box-shadow: 0 4px 16px rgba(15, 118, 110, 0.22);
   }
   .title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .header-actions { display: flex; align-items: center; gap: 6px; }
   h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.2px; }
   .sync-badge {
     font-size: 11px; font-weight: 700;
     background: rgba(255, 255, 255, 0.2);
-    padding: 4px 11px; border-radius: 999px; white-space: nowrap;
+    padding: 4px 10px; border-radius: 999px; white-space: nowrap;
   }
+  .admin-btn {
+    border: 0; background: rgba(255, 255, 255, 0.24); color: #fff;
+    padding: 4px 10px; border-radius: 999px; font-size: 13px;
+    font-weight: 700; cursor: pointer;
+  }
+  .admin-btn.unlocked { background: #fde047; color: #0f172a; }
 
   .main-tabs {
     display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
@@ -216,12 +235,15 @@
   }
 </style>
 </head>
-<body>
+<body class="readonly">
 
 <header>
   <div class="title-row">
     <h1>الرحلة والمناسبة</h1>
-    <span class="sync-badge" id="syncBadge">محلي فقط</span>
+    <div class="header-actions">
+      <span class="sync-badge" id="syncBadge">جاري الاتصال...</span>
+      <button class="admin-btn" id="adminToggleBtn" onclick="toggleAdmin()" title="وضع الأدمن">🔒</button>
+    </div>
   </div>
   <div class="main-tabs">
     <button class="main-tab active" id="tabBtnChecklist" onclick="switchTab('checklist')">تجهيز الأغراض</button>
@@ -298,8 +320,12 @@
 <div class="toast" id="toast"></div>
 
 <script>
+// إعدادات الأدمن ورابط Firebase
+const ADMIN_PIN = "1234"; // غيّر الرقم السري من هنا كما تحب
 const FIREBASE_BASE_URL = "https://trip-a7ab8-default-rtdb.firebaseio.com";
 const DB_ENDPOINT = FIREBASE_BASE_URL.replace(/\/+$/, "") + "/trip_app_v6.json";
+
+let isAdminUnlocked = sessionStorage.getItem("trip_admin_ok") === "1";
 
 const DEFAULT_SECTIONS = [
   { id: "plastic", title: "أغراض البلاستيك", items: [
@@ -384,6 +410,25 @@ let editAdultCount = 0;
 let editChildCount = 0;
 let editingPaymentId = null;
 const isConfigured = FIREBASE_BASE_URL.startsWith("https://");
+
+function toggleAdmin() {
+  if (isAdminUnlocked) {
+    isAdminUnlocked = false;
+    sessionStorage.removeItem("trip_admin_ok");
+    showToast("تم قفل وضع التعديل");
+    render();
+    return;
+  }
+  const entered = prompt("أدخل الرقم السري للأدمن:");
+  if (entered === ADMIN_PIN) {
+    isAdminUnlocked = true;
+    sessionStorage.setItem("trip_admin_ok", "1");
+    showToast("تم تفعيل وضع الأدمن ✓");
+    render();
+  } else if (entered !== null) {
+    alert("الرقم السري غير صحيح");
+  }
+}
 
 function tagLabel(tag) {
   if (!tag) return "";
@@ -472,6 +517,7 @@ function switchTab(tab) {
 }
 
 function toggleItem(secId, itemId) {
+  if (!isAdminUnlocked) return;
   const sec = state.sections.find(s => s.id === secId);
   if (!sec) return;
   const item = sec.items.find(i => i.id === itemId);
@@ -480,12 +526,14 @@ function toggleItem(secId, itemId) {
   render(); pushCloud();
 }
 function deleteItem(secId, itemId) {
+  if (!isAdminUnlocked) return;
   const sec = state.sections.find(s => s.id === secId);
   if (!sec) return;
   sec.items = sec.items.filter(i => i.id !== itemId);
   render(); pushCloud();
 }
 function addItem(secId) {
+  if (!isAdminUnlocked) return;
   const inp = document.getElementById("inp-" + secId);
   const val = (inp.value || "").trim();
   if (!val) return;
@@ -496,6 +544,7 @@ function addItem(secId) {
   render(); pushCloud();
 }
 function resetChecks() {
+  if (!isAdminUnlocked) return;
   if (!confirm("هل تريد مسح جميع علامات الصح فقط؟")) return;
   state.sections.forEach(s => (s.items || []).forEach(i => i.done = false));
   render(); pushCloud(); showToast("تم تصفير العلامات");
@@ -520,6 +569,7 @@ function changeAddCount(type, delta) {
 }
 
 function addPayment() {
+  if (!isAdminUnlocked) return;
   const name = (document.getElementById("payName").value || "").trim();
   if (!name) { showToast("اكتب الاسم أولاً"); return; }
   const customAmt = parseFloat(document.getElementById("payCustomAmt").value || "0");
@@ -536,12 +586,14 @@ function addPayment() {
 }
 
 function deletePayment(id) {
+  if (!isAdminUnlocked) return;
   if (!confirm("حذف هذا السجل؟")) return;
   state.payments = state.payments.filter(p => p.id !== id);
   render(); pushCloud();
 }
 
 function openEditModal(id) {
+  if (!isAdminUnlocked) return;
   const p = state.payments.find(x => x.id === id);
   if (!p) return;
   editingPaymentId = id;
@@ -582,6 +634,7 @@ function updateEditCountersUI() {
   document.getElementById("editCalcPreview").textContent = `الحسبة التلقائية: ${tot} ريال (شخص كبير ${editAdultCount} + شخص صغير ${editChildCount})`;
 }
 function saveEditPayment() {
+  if (!isAdminUnlocked) return;
   const p = state.payments.find(x => x.id === editingPaymentId);
   if (!p) return;
   const name = (document.getElementById("editName").value || "").trim();
@@ -636,6 +689,13 @@ function copyCurrent() {
 }
 
 function render() {
+  document.body.classList.toggle("readonly", !isAdminUnlocked);
+  const admBtn = document.getElementById("adminToggleBtn");
+  if (admBtn) {
+    admBtn.textContent = isAdminUnlocked ? "🔓سجل خروج" : "🔒سجل دخول";
+    admBtn.classList.toggle("unlocked", isAdminUnlocked);
+  }
+
   const app = document.getElementById("app");
   if (activeTab === "checklist") {
     let total = 0, doneCount = 0;
@@ -696,7 +756,7 @@ function render() {
         </div>
       </div>
 
-      <section class="card">
+      <section class="card" id="addPaymentCard">
         <div class="card-head">
           <span class="card-title">إضافة دفعة جديدة</span>
         </div>
