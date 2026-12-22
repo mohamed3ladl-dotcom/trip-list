@@ -21,6 +21,7 @@
     --border: #e2e8f0;
     --mr-bg: #dbeafe; --mr-tx: #1e40af;
     --ms-bg: #fce7f3; --ms-tx: #9d174d;
+    --ot-bg: #fef3c7; --ot-tx: #92400e;
     --shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
     --radius: 16px;
   }
@@ -37,491 +38,181 @@
     line-height: 1.45;
   }
 
-  /* الهيدر العلوي */
   header {
-    position: sticky;
-    top: 0;
-    z-index: 30;
+    position: sticky; top: 0; z-index: 30;
     background: linear-gradient(135deg, #0d9488 0%, #0f766e 60%, #115e59 100%);
     color: #fff;
     padding: 14px 16px 12px;
     box-shadow: 0 4px 16px rgba(15, 118, 110, 0.22);
   }
-  .title-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  h1 {
-    margin: 0;
-    font-size: 18px;
-    font-weight: 800;
-    letter-spacing: -0.2px;
-  }
+  .title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.2px; }
   .sync-badge {
-    font-size: 11px;
-    font-weight: 700;
+    font-size: 11px; font-weight: 700;
     background: rgba(255, 255, 255, 0.2);
-    padding: 4px 11px;
-    border-radius: 999px;
-    white-space: nowrap;
-    backdrop-filter: blur(4px);
+    padding: 4px 11px; border-radius: 999px; white-space: nowrap;
   }
 
-  /* التبويبات الرئيسية */
   .main-tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-    margin-top: 12px;
-    background: rgba(0, 0, 0, 0.14);
-    padding: 4px;
-    border-radius: 12px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    margin-top: 12px; background: rgba(0, 0, 0, 0.14); padding: 4px; border-radius: 12px;
   }
   .main-tab {
-    border: 0;
-    border-radius: 9px;
-    padding: 10px 6px;
-    font-size: 14px;
-    font-weight: 700;
-    background: transparent;
-    color: rgba(255, 255, 255, 0.92);
-    cursor: pointer;
-    transition: all 0.2s ease;
+    border: 0; border-radius: 9px; padding: 10px 6px;
+    font-size: 14px; font-weight: 700;
+    background: transparent; color: rgba(255, 255, 255, 0.92); cursor: pointer;
   }
   .main-tab.active {
-    background: #ffffff;
-    color: var(--primary-dark);
+    background: #ffffff; color: var(--primary-dark);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
   }
 
-  /* شريط التقدم والفلترة */
   .sub-bar { margin-top: 10px; }
-  .progress-text {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    font-weight: 600;
-    opacity: 0.95;
-    margin-bottom: 5px;
-  }
-  .progress-bar {
-    height: 7px;
-    background: rgba(255, 255, 255, 0.25);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    width: 0%;
-    background: #fde047;
-    border-radius: 999px;
-    transition: width 0.3s ease;
-  }
-  .filters {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    margin-top: 10px;
-  }
+  .progress-text { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; opacity: 0.95; margin-bottom: 5px; }
+  .progress-bar { height: 7px; background: rgba(255, 255, 255, 0.25); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: #fde047; border-radius: 999px; transition: width 0.3s ease; }
+  .filters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
   .filter-btn {
-    border: 0;
-    border-radius: 8px;
-    padding: 7px;
-    font-size: 12px;
-    font-weight: 700;
-    background: rgba(255, 255, 255, 0.18);
-    color: #fff;
-    cursor: pointer;
-    transition: background 0.2s ease;
+    border: 0; border-radius: 8px; padding: 7px;
+    font-size: 12px; font-weight: 700;
+    background: rgba(255, 255, 255, 0.18); color: #fff; cursor: pointer;
   }
-  .filter-btn.active {
-    background: #fde047;
-    color: #0f172a;
-  }
+  .filter-btn.active { background: #fde047; color: #0f172a; }
 
-  /* المحتوى الرئيسي */
-  main {
-    padding: 14px;
-    max-width: 680px;
-    margin: 0 auto;
-  }
+  main { padding: 14px; max-width: 680px; margin: 0 auto; }
 
-  /* ملخص المدفوعات */
   .summary-box {
     background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
-    color: #fff;
-    border-radius: var(--radius);
-    padding: 16px;
-    margin-bottom: 14px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    color: #fff; border-radius: var(--radius); padding: 16px;
+    margin-bottom: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
     box-shadow: 0 6px 18px rgba(15, 118, 110, 0.2);
   }
-  .sum-item {
-    background: rgba(255, 255, 255, 0.14);
-    border-radius: 12px;
-    padding: 11px 10px;
-    text-align: center;
-  }
-  .sum-item.full {
-    grid-column: 1 / -1;
-    background: rgba(255, 255, 255, 0.18);
-  }
-  .sum-label {
-    font-size: 12px;
-    opacity: 0.95;
-    margin-bottom: 3px;
-    font-weight: 600;
-  }
-  .sum-val {
-    font-size: 22px;
-    font-weight: 800;
-  }
+  .sum-item { background: rgba(255, 255, 255, 0.14); border-radius: 12px; padding: 11px 10px; text-align: center; }
+  .sum-item.full { grid-column: 1 / -1; background: rgba(255, 255, 255, 0.18); }
+  .sum-label { font-size: 12px; opacity: 0.95; margin-bottom: 3px; font-weight: 600; }
+  .sum-val { font-size: 22px; font-weight: 800; }
 
-  /* البطاقات */
   .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    margin-bottom: 14px;
-    overflow: hidden;
-    box-shadow: var(--shadow);
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); margin-bottom: 14px; overflow: hidden; box-shadow: var(--shadow);
   }
   .card-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 16px;
-    background: #f8fafc;
-    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 16px; background: #f8fafc; border-bottom: 1px solid var(--border);
   }
-  .card-title {
-    font-size: 15px;
-    font-weight: 800;
-    color: var(--primary-dark);
-  }
+  .card-title { font-size: 15px; font-weight: 800; color: var(--primary-dark); }
   .card-count {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--primary-dark);
-    background: var(--primary-soft);
-    padding: 3px 10px;
-    border-radius: 999px;
+    font-size: 12px; font-weight: 700; color: var(--primary-dark);
+    background: var(--primary-soft); padding: 3px 10px; border-radius: 999px;
   }
 
-  /* صفوف الأغراض */
   .item-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 54px;
-    padding: 9px 14px;
-    border-bottom: 1px solid #f1f5f9;
-    transition: background 0.15s ease;
+    display: flex; align-items: center; gap: 10px; min-height: 54px;
+    padding: 9px 14px; border-bottom: 1px solid #f1f5f9;
   }
   .item-row:last-child { border-bottom: 0; }
   .item-row.done { background: #fafafa; }
-  .item-main {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    cursor: pointer;
-    user-select: none;
-  }
+  .item-main { flex: 1; display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; }
   .check-box {
-    width: 26px;
-    height: 26px;
-    border-radius: 8px;
-    border: 2px solid #94a3b8;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    background: #fff;
-    transition: all 0.15s ease;
+    width: 26px; height: 26px; border-radius: 8px; border: 2px solid #94a3b8;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: #fff;
   }
-  .item-row.done .check-box {
-    background: var(--primary);
-    border-color: var(--primary);
-  }
-  .item-row.done .item-text {
-    text-decoration: line-through;
-    color: var(--muted);
-  }
-  .item-text {
-    font-size: 15px;
-    font-weight: 500;
-    line-height: 1.4;
-  }
+  .item-row.done .check-box { background: var(--primary); border-color: var(--primary); }
+  .item-row.done .item-text { text-decoration: line-through; color: var(--muted); }
+  .item-text { font-size: 15px; font-weight: 500; line-height: 1.4; }
 
-  /* أزرار الإجراءات الصغيرة */
   .icon-btn {
-    border: 0;
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    font-size: 15px;
-    cursor: pointer;
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.1s ease;
+    border: 0; width: 34px; height: 34px; border-radius: 9px;
+    font-size: 15px; cursor: pointer; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
   }
-  .icon-btn:active { transform: scale(0.92); }
   .del-btn { background: var(--danger-soft); color: var(--danger); }
   .edit-btn { background: var(--edit-soft); color: var(--edit); }
 
-  /* نماذج الإدخال */
-  .add-row {
-    display: flex;
-    gap: 8px;
-    padding: 10px 12px;
-    background: #f8fafc;
-    border-top: 1px solid var(--border);
-  }
-  .add-form {
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-    background: #fff;
-  }
+  .add-row { display: flex; gap: 8px; padding: 10px 12px; background: #f8fafc; border-top: 1px solid var(--border); }
+  .add-form { padding: 14px; display: flex; flex-direction: column; gap: 11px; background: #fff; }
   .add-input, .add-select {
-    width: 100%;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 10px;
-    padding: 11px 12px;
-    font-size: 15px;
-    outline: none;
-    background: #fff;
-    color: var(--text);
-    transition: border-color 0.2s ease;
+    width: 100%; border: 1.5px solid #cbd5e1; border-radius: 10px;
+    padding: 11px 12px; font-size: 15px; outline: none; background: #fff; color: var(--text);
   }
   .add-input:focus, .add-select:focus { border-color: var(--primary); }
 
-  /* عدادات شخص كبير / شخص صغير */
-  .counter-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
+  .counter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .counter-card {
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    padding: 12px 10px;
-    background: #f8fafc;
-    text-align: center;
+    border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 10px;
+    background: #f8fafc; text-align: center;
   }
-  .counter-title {
-    font-size: 14px;
-    font-weight: 800;
-    color: var(--text);
-    margin-bottom: 2px;
-  }
-  .counter-price {
-    font-size: 11px;
-    color: var(--muted);
-    margin-bottom: 10px;
-    font-weight: 600;
-  }
-  .counter-controls {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-  }
+  .counter-title { font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 2px; }
+  .counter-price { font-size: 11px; color: var(--muted); margin-bottom: 10px; font-weight: 600; }
+  .counter-controls { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .cnt-btn {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    border: 0;
-    font-size: 22px;
-    font-weight: 800;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.1s ease;
+    width: 40px; height: 40px; border-radius: 10px; border: 0;
+    font-size: 22px; font-weight: 800; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
   }
-  .cnt-btn:active { transform: scale(0.92); }
   .cnt-plus { background: var(--primary); color: #fff; }
   .cnt-minus { background: #e2e8f0; color: var(--text); }
-  .cnt-val {
-    font-size: 20px;
-    font-weight: 800;
-    min-width: 26px;
-    text-align: center;
-    color: var(--primary-dark);
-  }
+  .cnt-val { font-size: 20px; font-weight: 800; min-width: 26px; text-align: center; color: var(--primary-dark); }
 
   .calc-preview {
-    background: var(--primary-soft);
-    color: var(--primary-dark);
-    padding: 10px 12px;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 800;
-    text-align: center;
-    border: 1px solid #b2e2dd;
+    background: var(--primary-soft); color: var(--primary-dark);
+    padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 800;
+    text-align: center; border: 1px solid #b2e2dd;
   }
-  .row-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .add-btn {
-    border: 0;
-    background: var(--primary);
-    color: #fff;
-    border-radius: 10px;
-    padding: 12px 16px;
-    font-size: 15px;
-    font-weight: 800;
-    cursor: pointer;
-    white-space: nowrap;
+    border: 0; background: var(--primary); color: #fff; border-radius: 10px;
+    padding: 12px 16px; font-size: 15px; font-weight: 800; cursor: pointer; white-space: nowrap;
   }
   .cancel-btn {
-    border: 0;
-    background: #e2e8f0;
-    color: #334155;
-    border-radius: 10px;
-    padding: 12px 16px;
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
+    border: 0; background: #e2e8f0; color: #334155; border-radius: 10px;
+    padding: 12px 16px; font-size: 15px; font-weight: 700; cursor: pointer;
   }
 
-  /* صفوف المدفوعات */
-  .pay-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 11px 14px;
-    border-bottom: 1px solid #f1f5f9;
-  }
+  .pay-row { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-bottom: 1px solid #f1f5f9; }
   .pay-row:last-child { border-bottom: 0; }
   .pay-num {
-    width: 26px;
-    height: 26px;
-    border-radius: 999px;
-    background: #e2e8f0;
-    color: #334155;
-    font-size: 12px;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
+    width: 26px; height: 26px; border-radius: 999px; background: #e2e8f0; color: #334155;
+    font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
   .pay-info { flex: 1; min-width: 0; }
-  .pay-name {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--text);
-  }
-  .pay-meta {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-    margin-top: 4px;
-    font-size: 12px;
-    color: var(--muted);
-    flex-wrap: wrap;
-  }
-  .badge {
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: 11px;
-  }
+  .pay-name { font-size: 15px; font-weight: 700; color: var(--text); }
+  .pay-meta { display: flex; gap: 6px; align-items: center; margin-top: 4px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+  .badge { padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; }
   .badge-mr { background: var(--mr-bg); color: var(--mr-tx); }
   .badge-ms { background: var(--ms-bg); color: var(--ms-tx); }
-  .pay-amt {
-    font-size: 16px;
-    font-weight: 800;
-    color: var(--primary-dark);
-    white-space: nowrap;
-  }
+  .badge-ot { background: var(--ot-bg); color: var(--ot-tx); }
+  .pay-amt { font-size: 16px; font-weight: 800; color: var(--primary-dark); white-space: nowrap; }
 
-  /* الشريط السفلي الثابت */
   .bottom-bar {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 35;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(8px);
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 35;
+    background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
     border-top: 1px solid var(--border);
     padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-    display: flex;
-    gap: 8px;
-    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+    display: flex; gap: 8px; box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
   }
   .btn-wa, .btn-copy, .btn-reset {
-    flex: 1;
-    border: 0;
-    border-radius: 11px;
-    padding: 13px 8px;
-    font-size: 14px;
-    font-weight: 800;
-    text-align: center;
-    text-decoration: none;
-    cursor: pointer;
+    flex: 1; border: 0; border-radius: 11px; padding: 13px 8px;
+    font-size: 14px; font-weight: 800; text-align: center; text-decoration: none; cursor: pointer;
   }
   .btn-wa { flex: 1.45; background: var(--wa); color: #fff; }
   .btn-copy { background: #e0f2fe; color: #0369a1; }
   .btn-reset { flex: 0.7; background: #f1f5f9; color: #334155; }
 
-  /* التنبيهات والنافذة المنبثقة */
   .toast {
-    position: fixed;
-    top: 104px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #0f172a;
-    color: #fff;
-    padding: 9px 18px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 700;
-    z-index: 80;
-    display: none;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    position: fixed; top: 104px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #fff; padding: 9px 18px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; z-index: 80; display: none;
   }
   .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.52);
-    z-index: 70;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 14px;
-    backdrop-filter: blur(2px);
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.52); z-index: 70;
+    display: none; align-items: center; justify-content: center; padding: 14px;
   }
   .modal-backdrop.open { display: flex; }
-  .modal {
-    background: #fff;
-    border-radius: var(--radius);
-    width: 100%;
-    max-width: 440px;
-    overflow: hidden;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
-  }
+  .modal { background: #fff; border-radius: var(--radius); width: 100%; max-width: 440px; overflow: hidden; }
   .modal-head {
-    padding: 14px 16px;
-    background: #f8fafc;
-    border-bottom: 1px solid var(--border);
-    font-weight: 800;
-    font-size: 16px;
-    color: var(--primary-dark);
+    padding: 14px 16px; background: #f8fafc; border-bottom: 1px solid var(--border);
+    font-weight: 800; font-size: 16px; color: var(--primary-dark);
   }
 </style>
 </head>
@@ -587,12 +278,14 @@
       <div class="calc-preview" id="editCalcPreview">الحسبة التلقائية: 0 ريال (شخص كبير 0 + شخص صغير 0)</div>
       <div class="row-2">
         <input class="add-input" id="editAmt" type="number" min="0" placeholder="أو مبلغ مخصص">
-        <select class="add-select" id="editTag">
+        <select class="add-select" id="editTag" onchange="toggleOtherInput('editTag','editCustomTag')">
           <option value="">بدون محول</option>
           <option value="MR">محمد حسن</option>
           <option value="MS">مصطفى فيصل</option>
+          <option value="OTHER">اسم آخر (اكتب الاسم)</option>
         </select>
       </div>
+      <input class="add-input" id="editCustomTag" type="text" placeholder="اكتب اسم المحول الآخر..." style="display:none">
       <input class="add-input" id="editReceiver" type="text" placeholder="المستلم">
       <div class="row-2">
         <button class="add-btn" onclick="saveEditPayment()">حفظ التعديل</button>
@@ -605,9 +298,8 @@
 <div class="toast" id="toast"></div>
 
 <script>
-// ضع رابط Firebase هنا للمزامنة اللحظية بين الجميع (أو اتركه كما هو للحفظ المحلي)
 const FIREBASE_BASE_URL = "PUT_YOUR_FIREBASE_URL_HERE";
-const DB_ENDPOINT = FIREBASE_BASE_URL.replace(/\/+$/, "") + "/trip_app_v5.json";
+const DB_ENDPOINT = FIREBASE_BASE_URL.replace(/\/+$/, "") + "/trip_app_v6.json";
 
 const DEFAULT_SECTIONS = [
   { id: "plastic", title: "أغراض البلاستيك", items: [
@@ -656,28 +348,28 @@ const DEFAULT_SECTIONS = [
 ];
 
 const DEFAULT_PAYMENTS = [
-  { id: "pay1", name: "جعفر محمد موسى", amount: 250, adult: 0, child: 0, tag: "MR", receiver: "بوحسن" },
+  { id: "pay1", name: "حسن محمد موسى", amount: 225, adult: 0, child: 0, tag: "MR", receiver: "بوحسن" },
   { id: "pay2", name: "علي محمد الشهيد", amount: 150, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
   { id: "pay3", name: "عبد المنعم حسن", amount: 150, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
   { id: "pay4", name: "عبد الله حسن عبد اللطيف", amount: 50, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
   { id: "pay5", name: "فاطمه محمد موسى", amount: 125, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
   { id: "pay6", name: "سارة محمد موسى", amount: 100, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
-  { id: "pay7", name: "فارس يوسف الأربش", amount: 50, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
-  { id: "pay8", name: "زهرة الأربش", amount: 150, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
+  { id: "pay7", name: "فارس يوسف", amount: 50, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
+  { id: "pay8", name: "زهرة جمعة الأربش", amount: 150, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
   { id: "pay9", name: "مؤيد بوفارس", amount: 100, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
-  { id: "pay10", name: "أحمد جواد السمين", amount: 250, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
+  { id: "pay10", name: "أحمد جواد الأربش", amount: 250, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
   { id: "pay11", name: "حسن علي حسين الأربش", amount: 300, adult: 0, child: 0, tag: "MS", receiver: "بوحسن" },
   { id: "pay12", name: "محمد عبد الله عايش", amount: 250, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
   { id: "pay13", name: "محمد السمين", amount: 200, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
   { id: "pay14", name: "علي محمد موسى", amount: 250, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
-  { id: "pay15", name: "د/ علي حيدر ابن خالي", amount: 200, adult: 0, child: 0, tag: "MR", receiver: "بوحسن" },
+  { id: "pay15", name: "د/ علي حسين ابن خالي", amount: 250, adult: 0, child: 0, tag: "MR", receiver: "بوحسن" },
   { id: "pay16", name: "مهدي حسين الأربش", amount: 50, adult: 0, child: 0, tag: "MR", receiver: "بوحسن" },
-  { id: "pay17", name: "حسين الجمال", amount: 100, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
+  { id: "pay17", name: "حسين الخال", amount: 100, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
   { id: "pay18", name: "حسن علي حسن عبد الله الأربش", amount: 50, adult: 0, child: 0, tag: "MR", receiver: "بوحسن" },
-  { id: "pay19", name: "حيدر عبد الله موسى عايش", amount: 275, adult: 0, child: 0, tag: "MS", receiver: "بوحسن" },
+  { id: "pay19", name: "حسن عبد الله موسى عايش", amount: 275, adult: 0, child: 0, tag: "MS", receiver: "بوحسن" },
   { id: "pay20", name: "طاهر جمعة", amount: 275, adult: 0, child: 0, tag: "MS", receiver: "بوحسن" },
-  { id: "pay21", name: "عبد الله علي موسى السمين", amount: 50, adult: 0, child: 0, tag: "MR", receiver: "بوحسن" },
-  { id: "pay22", name: "مصطفى عقيل", amount: 200, adult: 0, child: 0, tag: "MS", receiver: "بوحسن" }
+  { id: "pay21", name: "عبد الله علي موسى الأربش", amount: 50, adult: 0, child: 0, tag: "MR", receiver: "بوحسن" },
+  { id: "pay22", name: "مصطفى فيصل", amount: 200, adult: 0, child: 0, tag: "MS", receiver: "بوحسن" }
 ];
 
 let state = {
@@ -694,24 +386,31 @@ let editingPaymentId = null;
 const isConfigured = FIREBASE_BASE_URL.startsWith("https://");
 
 function tagLabel(tag) {
+  if (!tag) return "";
   if (tag === "MR") return "محمد حسن";
   if (tag === "MS") return "مصطفى فيصل";
-  return "";
+  return tag;
+}
+function toggleOtherInput(selId, inpId) {
+  const sel = document.getElementById(selId);
+  const inp = document.getElementById(inpId);
+  if (!sel || !inp) return;
+  inp.style.display = sel.value === "OTHER" ? "block" : "none";
+  if (sel.value === "OTHER") inp.focus();
 }
 function setSyncText(t) { document.getElementById("syncBadge").textContent = t; }
 function showToast(msg) {
   const el = document.getElementById("toast");
-  el.textContent = msg;
-  el.style.display = "block";
+  el.textContent = msg; el.style.display = "block";
   clearTimeout(window._t);
   window._t = setTimeout(() => el.style.display = "none", 2000);
 }
 function saveLocal() {
-  try { localStorage.setItem("trip_app_v5_cache", JSON.stringify(state)); } catch (e) {}
+  try { localStorage.setItem("trip_app_v6_cache", JSON.stringify(state)); } catch (e) {}
 }
 function loadLocal() {
   try {
-    const raw = localStorage.getItem("trip_app_v5_cache");
+    const raw = localStorage.getItem("trip_app_v6_cache");
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed.sections) state.sections = parsed.sections;
@@ -725,8 +424,7 @@ async function pushCloud() {
   try {
     setSyncText("جاري الحفظ...");
     await fetch(DB_ENDPOINT, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
+      method: "PUT", headers: { "Content-Type": "application/json" },
       body: JSON.stringify(state)
     });
     setSyncText("متزامن لحظياً ✓");
@@ -740,9 +438,7 @@ async function pullCloud() {
     if (data && (data.sections || data.payments)) {
       if (Array.isArray(data.sections)) state.sections = data.sections;
       if (Array.isArray(data.payments)) state.payments = data.payments;
-      saveLocal();
-      render();
-      setSyncText("متزامن لحظياً ✓");
+      saveLocal(); render(); setSyncText("متزامن لحظياً ✓");
     } else {
       await pushCloud();
     }
@@ -758,9 +454,7 @@ function startRealtime() {
         if (p && p.data) {
           if (Array.isArray(p.data.sections)) state.sections = p.data.sections;
           if (Array.isArray(p.data.payments)) state.payments = p.data.payments;
-          saveLocal();
-          render();
-          setSyncText("متزامن لحظياً ✓");
+          saveLocal(); render(); setSyncText("متزامن لحظياً ✓");
         }
       } catch (err) {}
     });
@@ -783,15 +477,13 @@ function toggleItem(secId, itemId) {
   const item = sec.items.find(i => i.id === itemId);
   if (!item) return;
   item.done = !item.done;
-  render();
-  pushCloud();
+  render(); pushCloud();
 }
 function deleteItem(secId, itemId) {
   const sec = state.sections.find(s => s.id === secId);
   if (!sec) return;
   sec.items = sec.items.filter(i => i.id !== itemId);
-  render();
-  pushCloud();
+  render(); pushCloud();
 }
 function addItem(secId) {
   const inp = document.getElementById("inp-" + secId);
@@ -801,15 +493,12 @@ function addItem(secId) {
   if (!sec) return;
   sec.items.push({ id: "i" + Date.now(), text: val, done: false });
   inp.value = "";
-  render();
-  pushCloud();
+  render(); pushCloud();
 }
 function resetChecks() {
   if (!confirm("هل تريد مسح جميع علامات الصح فقط؟")) return;
   state.sections.forEach(s => (s.items || []).forEach(i => i.done = false));
-  render();
-  pushCloud();
-  showToast("تم تصفير العلامات");
+  render(); pushCloud(); showToast("تم تصفير العلامات");
 }
 function setFilter(f, btn) {
   currentFilter = f;
@@ -818,7 +507,6 @@ function setFilter(f, btn) {
   render();
 }
 
-/* عدادات الإضافة (شخص كبير / شخص صغير) */
 function changeAddCount(type, delta) {
   if (type === "adult") addAdultCount = Math.max(0, addAdultCount + delta);
   if (type === "child") addChildCount = Math.max(0, addChildCount + delta);
@@ -835,26 +523,24 @@ function addPayment() {
   const name = (document.getElementById("payName").value || "").trim();
   if (!name) { showToast("اكتب الاسم أولاً"); return; }
   const customAmt = parseFloat(document.getElementById("payCustomAmt").value || "0");
-  const tag = document.getElementById("payTag").value;
+  let tag = document.getElementById("payTag").value;
+  if (tag === "OTHER") {
+    tag = (document.getElementById("payCustomTag").value || "").trim();
+  }
   const receiver = (document.getElementById("payReceiver").value || "بوحسن").trim();
   const amount = customAmt > 0 ? customAmt : ((addAdultCount * 50) + (addChildCount * 25));
   if (amount <= 0) { showToast("اختر عدد الأشخاص أو أدخل مبلغاً"); return; }
   state.payments.push({ id: "pay" + Date.now(), name, amount, adult: addAdultCount, child: addChildCount, tag, receiver });
-  addAdultCount = 1;
-  addChildCount = 0;
-  render();
-  pushCloud();
-  showToast("تم إضافة الدفعة ✓");
+  addAdultCount = 1; addChildCount = 0;
+  render(); pushCloud(); showToast("تم إضافة الدفعة ✓");
 }
 
 function deletePayment(id) {
   if (!confirm("حذف هذا السجل؟")) return;
   state.payments = state.payments.filter(p => p.id !== id);
-  render();
-  pushCloud();
+  render(); pushCloud();
 }
 
-/* عدادات التعديل */
 function openEditModal(id) {
   const p = state.payments.find(x => x.id === id);
   if (!p) return;
@@ -863,7 +549,17 @@ function openEditModal(id) {
   editChildCount = p.child || 0;
   document.getElementById("editName").value = p.name || "";
   document.getElementById("editAmt").value = p.amount || 0;
-  document.getElementById("editTag").value = p.tag || "";
+  const sel = document.getElementById("editTag");
+  const customInp = document.getElementById("editCustomTag");
+  if (!p.tag || p.tag === "MR" || p.tag === "MS") {
+    sel.value = p.tag || "";
+    customInp.value = "";
+    customInp.style.display = "none";
+  } else {
+    sel.value = "OTHER";
+    customInp.value = p.tag;
+    customInp.style.display = "block";
+  }
   document.getElementById("editReceiver").value = p.receiver || "بوحسن";
   updateEditCountersUI();
   document.getElementById("editModal").classList.add("open");
@@ -890,21 +586,17 @@ function saveEditPayment() {
   if (!p) return;
   const name = (document.getElementById("editName").value || "").trim();
   const customAmt = parseFloat(document.getElementById("editAmt").value || "0");
-  const tag = document.getElementById("editTag").value;
+  let tag = document.getElementById("editTag").value;
+  if (tag === "OTHER") {
+    tag = (document.getElementById("editCustomTag").value || "").trim();
+  }
   const receiver = (document.getElementById("editReceiver").value || "بوحسن").trim();
   if (!name) { showToast("الاسم مطلوب"); return; }
   const amount = customAmt > 0 ? customAmt : ((editAdultCount * 50) + (editChildCount * 25));
   if (amount <= 0) { showToast("أدخل مبلغاً صحيحاً"); return; }
-  p.name = name;
-  p.adult = editAdultCount;
-  p.child = editChildCount;
-  p.amount = amount;
-  p.tag = tag;
-  p.receiver = receiver;
+  p.name = name; p.adult = editAdultCount; p.child = editChildCount; p.amount = amount; p.tag = tag; p.receiver = receiver;
   closeEditModal();
-  render();
-  pushCloud();
-  showToast("تم حفظ التعديل ✓");
+  render(); pushCloud(); showToast("تم حفظ التعديل ✓");
 }
 
 function buildText() {
@@ -937,11 +629,8 @@ function copyCurrent() {
     navigator.clipboard.writeText(text).then(() => showToast("تم النسخ!"));
   } else {
     const ta = document.createElement("textarea");
-    ta.value = text;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand("copy");
-    document.body.removeChild(ta);
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); document.body.removeChild(ta);
     showToast("تم النسخ!");
   }
 }
@@ -1036,12 +725,14 @@ function render() {
           <div class="calc-preview" id="calcPreview">الإجمالي المحسوب: ${initTot} ريال (شخص كبير ${addAdultCount} + شخص صغير ${addChildCount})</div>
           <div class="row-2">
             <input class="add-input" id="payCustomAmt" type="number" min="0" placeholder="أو مبلغ مخصص">
-            <select class="add-select" id="payTag">
+            <select class="add-select" id="payTag" onchange="toggleOtherInput('payTag','payCustomTag')">
               <option value="">بدون محول</option>
               <option value="MR">محمد حسن</option>
               <option value="MS">مصطفى فيصل</option>
+              <option value="OTHER">اسم آخر (اكتب الاسم)</option>
             </select>
           </div>
+          <input class="add-input" id="payCustomTag" type="text" placeholder="اكتب اسم المحول الآخر..." style="display:none">
           <input class="add-input" id="payReceiver" type="text" value="بوحسن" placeholder="المستلم (مثال: بوحسن)">
           <button class="add-btn" onclick="addPayment()">+ تسجيل الدفعة</button>
         </div>
@@ -1053,9 +744,9 @@ function render() {
           <span class="card-count">${state.payments.length}</span>
         </div>`;
     state.payments.forEach((p, idx) => {
-      const badge = p.tag === "MR"
-        ? `<span class="badge badge-mr">محمد حسن</span>`
-        : (p.tag === "MS" ? `<span class="badge badge-ms">مصطفى فيصل</span>` : "");
+      const lbl = tagLabel(p.tag);
+      const badgeClass = p.tag === "MR" ? "badge-mr" : (p.tag === "MS" ? "badge-ms" : "badge-ot");
+      const badge = lbl ? `<span class="badge ${badgeClass}">${lbl}</span>` : "";
       const detail = (p.adult || p.child) ? `<span>شخص كبير: ${p.adult || 0} | شخص صغير: ${p.child || 0}</span>` : "";
       html += `<div class="pay-row">
         <div class="pay-num">${idx + 1}</div>
