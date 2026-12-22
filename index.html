@@ -3,175 +3,525 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>تجهيز الرحلة والمناسبة + المدفوعات</title>
+<title>تجهيز الرحلة والمناسبة</title>
 <style>
   :root {
-    --bg: #f4f6f8;
+    --bg: #f4f7f6;
     --card: #ffffff;
     --primary: #0f766e;
     --primary-dark: #115e59;
+    --primary-soft: #e6f6f4;
     --wa: #16a34a;
     --danger: #dc2626;
+    --danger-soft: #fef2f2;
     --edit: #2563eb;
-    --text: #111827;
-    --muted: #6b7280;
-    --border: #e5e7eb;
+    --edit-soft: #eff6ff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
     --mr-bg: #dbeafe; --mr-tx: #1e40af;
     --ms-bg: #fce7f3; --ms-tx: #9d174d;
+    --shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+    --radius: 16px;
   }
+
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
   body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
-    padding-bottom: 92px;
+    padding-bottom: 100px;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.45;
   }
+
+  /* الهيدر العلوي */
   header {
-    position: sticky; top: 0; z-index: 20;
-    background: var(--primary); color: #fff;
-    padding: 12px 14px 10px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: linear-gradient(135deg, #0d9488 0%, #0f766e 60%, #115e59 100%);
+    color: #fff;
+    padding: 14px 16px 12px;
+    box-shadow: 0 4px 16px rgba(15, 118, 110, 0.22);
   }
-  .title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  h1 { margin: 0; font-size: 16px; font-weight: 700; }
+  .title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+  }
   .sync-badge {
-    font-size: 11px; background: rgba(255,255,255,0.2);
-    padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+    backdrop-filter: blur(4px);
   }
-  .main-tabs { display: flex; gap: 6px; margin-top: 10px; }
+
+  /* التبويبات الرئيسية */
+  .main-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 12px;
+    background: rgba(0, 0, 0, 0.14);
+    padding: 4px;
+    border-radius: 12px;
+  }
   .main-tab {
-    flex: 1; border: 0; border-radius: 9px; padding: 8px 6px;
-    font-size: 14px; font-weight: 700;
-    background: rgba(255,255,255,0.18); color: #fff; cursor: pointer;
+    border: 0;
+    border-radius: 9px;
+    padding: 10px 6px;
+    font-size: 14px;
+    font-weight: 700;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.92);
+    cursor: pointer;
+    transition: all 0.2s ease;
   }
-  .main-tab.active { background: #fff; color: var(--primary-dark); }
-  .sub-bar { margin-top: 8px; }
-  .progress-text { display: flex; justify-content: space-between; font-size: 12px; opacity: 0.95; margin-bottom: 4px; }
-  .progress-bar { height: 7px; background: rgba(255,255,255,0.28); border-radius: 999px; overflow: hidden; }
-  .progress-fill { height: 100%; width: 0%; background: #fde047; transition: width 0.25s; }
-  .filters { display: flex; gap: 6px; margin-top: 8px; }
+  .main-tab.active {
+    background: #ffffff;
+    color: var(--primary-dark);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  }
+
+  /* شريط التقدم والفلترة */
+  .sub-bar { margin-top: 10px; }
+  .progress-text {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0.95;
+    margin-bottom: 5px;
+  }
+  .progress-bar {
+    height: 7px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #fde047;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+  }
   .filter-btn {
-    flex: 1; border: 0; border-radius: 8px; padding: 6px;
-    font-size: 12px; font-weight: 600;
-    background: rgba(255,255,255,0.18); color: #fff; cursor: pointer;
+    border: 0;
+    border-radius: 8px;
+    padding: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s ease;
   }
-  .filter-btn.active { background: #fde047; color: #111827; }
-  main { padding: 12px; max-width: 680px; margin: 0 auto; }
+  .filter-btn.active {
+    background: #fde047;
+    color: #0f172a;
+  }
+
+  /* المحتوى الرئيسي */
+  main {
+    padding: 14px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* ملخص المدفوعات */
   .summary-box {
-    background: linear-gradient(135deg, #0f766e, #115e59);
-    color: #fff; border-radius: 14px; padding: 14px;
-    margin-bottom: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    box-shadow: 0 6px 18px rgba(15, 118, 110, 0.2);
   }
-  .sum-item { background: rgba(255,255,255,0.12); border-radius: 10px; padding: 10px; text-align: center; }
-  .sum-item.full { grid-column: 1 / -1; }
-  .sum-label { font-size: 12px; opacity: 0.9; margin-bottom: 4px; }
-  .sum-val { font-size: 20px; font-weight: 800; }
+  .sum-item {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    padding: 11px 10px;
+    text-align: center;
+  }
+  .sum-item.full {
+    grid-column: 1 / -1;
+    background: rgba(255, 255, 255, 0.18);
+  }
+  .sum-label {
+    font-size: 12px;
+    opacity: 0.95;
+    margin-bottom: 3px;
+    font-weight: 600;
+  }
+  .sum-val {
+    font-size: 22px;
+    font-weight: 800;
+  }
+
+  /* البطاقات */
   .card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 14px; margin-bottom: 12px; overflow: hidden;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
   }
   .card-head {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 11px 14px; background: #f9fafb; border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border);
   }
-  .card-title { font-size: 15px; font-weight: 700; color: var(--primary-dark); }
+  .card-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--primary-dark);
+  }
   .card-count {
-    font-size: 12px; font-weight: 600; color: var(--primary);
-    background: #ccfbf1; padding: 2px 9px; border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    background: var(--primary-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
   }
+
+  /* صفوف الأغراض */
   .item-row {
-    display: flex; align-items: center; gap: 10px; min-height: 50px;
-    padding: 8px 12px; border-bottom: 1px solid #f3f4f6;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 9px 14px;
+    border-bottom: 1px solid #f1f5f9;
+    transition: background 0.15s ease;
   }
   .item-row:last-child { border-bottom: 0; }
-  .item-main { flex: 1; display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+  .item-row.done { background: #fafafa; }
+  .item-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
   .check-box {
-    width: 24px; height: 24px; border-radius: 7px; border: 2px solid #9ca3af;
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: #fff;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    border: 2px solid #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #fff;
+    transition: all 0.15s ease;
   }
-  .item-row.done .check-box { background: var(--primary); border-color: var(--primary); }
-  .item-row.done .item-text { text-decoration: line-through; color: var(--muted); }
-  .item-text { font-size: 15px; line-height: 1.35; }
+  .item-row.done .check-box {
+    background: var(--primary);
+    border-color: var(--primary);
+  }
+  .item-row.done .item-text {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  .item-text {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  /* أزرار الإجراءات الصغيرة */
   .icon-btn {
-    border: 0; width: 32px; height: 32px; border-radius: 8px;
-    font-size: 15px; cursor: pointer; flex-shrink: 0;
-    display: inline-flex; align-items: center; justify-content: center;
+    border: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    font-size: 15px;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.1s ease;
   }
-  .del-btn { background: #fee2e2; color: var(--danger); }
-  .edit-btn { background: #dbeafe; color: var(--edit); }
+  .icon-btn:active { transform: scale(0.92); }
+  .del-btn { background: var(--danger-soft); color: var(--danger); }
+  .edit-btn { background: var(--edit-soft); color: var(--edit); }
+
+  /* نماذج الإدخال */
   .add-row {
-    display: flex; gap: 8px; padding: 10px 12px;
-    background: #fafafa; border-top: 1px solid var(--border);
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border-top: 1px solid var(--border);
   }
-  .add-form-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; background: #fafafa;
+  .add-form {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    background: #fff;
   }
-  .add-form-grid .full { grid-column: 1 / -1; }
   .add-input, .add-select {
-    width: 100%; border: 1px solid #d1d5db; border-radius: 8px;
-    padding: 9px 10px; font-size: 14px; outline: none; background: #fff;
+    width: 100%;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 11px 12px;
+    font-size: 15px;
+    outline: none;
+    background: #fff;
+    color: var(--text);
+    transition: border-color 0.2s ease;
   }
   .add-input:focus, .add-select:focus { border-color: var(--primary); }
+
+  /* عدادات شخص كبير / شخص صغير */
+  .counter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .counter-card {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 10px;
+    background: #f8fafc;
+    text-align: center;
+  }
+  .counter-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .counter-price {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .counter-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .cnt-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 0;
+    font-size: 22px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.1s ease;
+  }
+  .cnt-btn:active { transform: scale(0.92); }
+  .cnt-plus { background: var(--primary); color: #fff; }
+  .cnt-minus { background: #e2e8f0; color: var(--text); }
+  .cnt-val {
+    font-size: 20px;
+    font-weight: 800;
+    min-width: 26px;
+    text-align: center;
+    color: var(--primary-dark);
+  }
+
+  .calc-preview {
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    text-align: center;
+    border: 1px solid #b2e2dd;
+  }
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
   .add-btn {
-    border: 0; background: var(--primary); color: #fff; border-radius: 8px;
-    padding: 9px 14px; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    border: 0;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
   }
   .cancel-btn {
-    border: 0; background: #e5e7eb; color: #374151; border-radius: 8px;
-    padding: 9px 14px; font-size: 14px; font-weight: 700; cursor: pointer;
+    border: 0;
+    background: #e2e8f0;
+    color: #334155;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
   }
+
+  /* صفوف المدفوعات */
   .pay-row {
-    display: flex; align-items: center; gap: 8px; padding: 10px 12px;
-    border-bottom: 1px solid #f3f4f6;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border-bottom: 1px solid #f1f5f9;
   }
   .pay-row:last-child { border-bottom: 0; }
   .pay-num {
-    width: 24px; height: 24px; border-radius: 999px; background: #f3f4f6;
-    font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
   }
   .pay-info { flex: 1; min-width: 0; }
-  .pay-name { font-size: 14px; font-weight: 700; color: var(--text); }
-  .pay-meta { display: flex; gap: 6px; align-items: center; margin-top: 3px; font-size: 11px; color: var(--muted); flex-wrap: wrap; }
-  .badge { padding: 1px 7px; border-radius: 999px; font-weight: 700; font-size: 11px; }
+  .pay-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .pay-meta {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+  .badge {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 11px;
+  }
   .badge-mr { background: var(--mr-bg); color: var(--mr-tx); }
   .badge-ms { background: var(--ms-bg); color: var(--ms-tx); }
-  .pay-amt { font-size: 15px; font-weight: 800; color: var(--primary-dark); white-space: nowrap; }
+  .pay-amt {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    white-space: nowrap;
+  }
+
+  /* الشريط السفلي الثابت */
   .bottom-bar {
-    position: fixed; bottom: 0; left: 0; right: 0; z-index: 25;
-    background: #fff; border-top: 1px solid var(--border);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 35;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border);
     padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-    display: flex; gap: 8px; box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+    display: flex;
+    gap: 8px;
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
   }
   .btn-wa, .btn-copy, .btn-reset {
-    flex: 1; border: 0; border-radius: 10px; padding: 12px 8px;
-    font-size: 13px; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer;
+    flex: 1;
+    border: 0;
+    border-radius: 11px;
+    padding: 13px 8px;
+    font-size: 14px;
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
   }
-  .btn-wa { flex: 1.4; background: var(--wa); color: #fff; }
+  .btn-wa { flex: 1.45; background: var(--wa); color: #fff; }
   .btn-copy { background: #e0f2fe; color: #0369a1; }
-  .btn-reset { flex: 0.7; background: #f3f4f6; color: #374151; }
+  .btn-reset { flex: 0.7; background: #f1f5f9; color: #334155; }
+
+  /* التنبيهات والنافذة المنبثقة */
   .toast {
-    position: fixed; top: 96px; left: 50%; transform: translateX(-50%);
-    background: #111827; color: #fff; padding: 8px 16px; border-radius: 999px;
-    font-size: 13px; z-index: 50; display: none;
-  }
-  .calc-preview {
-    grid-column: 1 / -1; background: #ccfbf1; color: var(--primary-dark);
-    padding: 8px 10px; border-radius: 8px; font-size: 13px; font-weight: 700; text-align: center;
+    position: fixed;
+    top: 104px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #fff;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 80;
+    display: none;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
   }
   .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 60;
-    display: none; align-items: center; justify-content: center; padding: 14px;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.52);
+    z-index: 70;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    backdrop-filter: blur(2px);
   }
   .modal-backdrop.open { display: flex; }
   .modal {
-    background: #fff; border-radius: 14px; width: 100%; max-width: 420px;
-    overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    background: #fff;
+    border-radius: var(--radius);
+    width: 100%;
+    max-width: 440px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
   }
   .modal-head {
-    padding: 12px 14px; background: #f9fafb; border-bottom: 1px solid var(--border);
-    font-weight: 700; font-size: 15px; color: var(--primary-dark);
+    padding: 14px 16px;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border);
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--primary-dark);
   }
 </style>
 </head>
@@ -180,7 +530,7 @@
 <header>
   <div class="title-row">
     <h1>الرحلة والمناسبة</h1>
-    <span class="sync-badge" id="syncBadge">جاري الاتصال...</span>
+    <span class="sync-badge" id="syncBadge">محلي فقط</span>
   </div>
   <div class="main-tabs">
     <button class="main-tab active" id="tabBtnChecklist" onclick="switchTab('checklist')">تجهيز الأغراض</button>
@@ -208,23 +558,46 @@
   <button class="btn-reset" id="resetBtn" onclick="resetChecks()">تصفير ✓</button>
 </div>
 
+<!-- نافذة تعديل دفعة -->
 <div class="modal-backdrop" id="editModal">
   <div class="modal">
-    <div class="modal-head">تعديل الدفعة</div>
-    <div class="add-form-grid">
-      <input class="add-input full" id="editName" type="text" placeholder="الاسم">
-      <input class="add-input" id="editAdult" type="number" min="0" placeholder="عدد الكبار (50)" oninput="updateEditCalc()">
-      <input class="add-input" id="editChild" type="number" min="0" placeholder="عدد الصغار (25)" oninput="updateEditCalc()">
-      <div class="calc-preview" id="editCalcPreview">الحسبة التلقائية: 0 ريال</div>
-      <input class="add-input" id="editAmt" type="number" min="0" placeholder="المبلغ الفعلي">
-      <select class="add-select" id="editTag">
-        <option value="">بدون اسم محول</option>
-        <option value="MR">محمد حسن (MR)</option>
-        <option value="MS">مصطفى فيصل (MS)</option>
-      </select>
-      <input class="add-input full" id="editReceiver" type="text" placeholder="المستلم">
-      <button class="add-btn" onclick="saveEditPayment()">حفظ التعديل</button>
-      <button class="cancel-btn" onclick="closeEditModal()">إلغاء</button>
+    <div class="modal-head">تعديل بيانات الدفعة</div>
+    <div class="add-form">
+      <input class="add-input" id="editName" type="text" placeholder="الاسم">
+      <div class="counter-grid">
+        <div class="counter-card">
+          <div class="counter-title">شخص كبير</div>
+          <div class="counter-price">50 ريال للفرد</div>
+          <div class="counter-controls">
+            <button type="button" class="cnt-btn cnt-plus" onclick="changeEditCount('adult', 1)">+</button>
+            <span class="cnt-val" id="editAdultVal">0</span>
+            <button type="button" class="cnt-btn cnt-minus" onclick="changeEditCount('adult', -1)">−</button>
+          </div>
+        </div>
+        <div class="counter-card">
+          <div class="counter-title">شخص صغير</div>
+          <div class="counter-price">25 ريال للفرد</div>
+          <div class="counter-controls">
+            <button type="button" class="cnt-btn cnt-plus" onclick="changeEditCount('child', 1)">+</button>
+            <span class="cnt-val" id="editChildVal">0</span>
+            <button type="button" class="cnt-btn cnt-minus" onclick="changeEditCount('child', -1)">−</button>
+          </div>
+        </div>
+      </div>
+      <div class="calc-preview" id="editCalcPreview">الحسبة التلقائية: 0 ريال (شخص كبير 0 + شخص صغير 0)</div>
+      <div class="row-2">
+        <input class="add-input" id="editAmt" type="number" min="0" placeholder="أو مبلغ مخصص">
+        <select class="add-select" id="editTag">
+          <option value="">بدون محول</option>
+          <option value="MR">محمد حسن</option>
+          <option value="MS">مصطفى فيصل</option>
+        </select>
+      </div>
+      <input class="add-input" id="editReceiver" type="text" placeholder="المستلم">
+      <div class="row-2">
+        <button class="add-btn" onclick="saveEditPayment()">حفظ التعديل</button>
+        <button class="cancel-btn" onclick="closeEditModal()">إلغاء</button>
+      </div>
     </div>
   </div>
 </div>
@@ -232,9 +605,9 @@
 <div class="toast" id="toast"></div>
 
 <script>
-// ضع رابط Firebase هنا للمزامنة اللحظية بين الجميع
+// ضع رابط Firebase هنا للمزامنة اللحظية بين الجميع (أو اتركه كما هو للحفظ المحلي)
 const FIREBASE_BASE_URL = "PUT_YOUR_FIREBASE_URL_HERE";
-const DB_ENDPOINT = FIREBASE_BASE_URL.replace(/\/+$/, "") + "/trip_app_v3.json";
+const DB_ENDPOINT = FIREBASE_BASE_URL.replace(/\/+$/, "") + "/trip_app_v5.json";
 
 const DEFAULT_SECTIONS = [
   { id: "plastic", title: "أغراض البلاستيك", items: [
@@ -313,6 +686,10 @@ let state = {
 };
 let activeTab = "checklist";
 let currentFilter = "all";
+let addAdultCount = 1;
+let addChildCount = 0;
+let editAdultCount = 0;
+let editChildCount = 0;
 let editingPaymentId = null;
 const isConfigured = FIREBASE_BASE_URL.startsWith("https://");
 
@@ -324,22 +701,23 @@ function tagLabel(tag) {
 function setSyncText(t) { document.getElementById("syncBadge").textContent = t; }
 function showToast(msg) {
   const el = document.getElementById("toast");
-  el.textContent = msg; el.style.display = "block";
+  el.textContent = msg;
+  el.style.display = "block";
   clearTimeout(window._t);
   window._t = setTimeout(() => el.style.display = "none", 2000);
 }
 function saveLocal() {
-  try { localStorage.setItem("trip_app_v3_cache", JSON.stringify(state)); } catch(e) {}
+  try { localStorage.setItem("trip_app_v5_cache", JSON.stringify(state)); } catch (e) {}
 }
 function loadLocal() {
   try {
-    const raw = localStorage.getItem("trip_app_v3_cache");
+    const raw = localStorage.getItem("trip_app_v5_cache");
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed.sections) state.sections = parsed.sections;
       if (parsed.payments) state.payments = parsed.payments;
     }
-  } catch(e) {}
+  } catch (e) {}
 }
 async function pushCloud() {
   saveLocal();
@@ -347,11 +725,12 @@ async function pushCloud() {
   try {
     setSyncText("جاري الحفظ...");
     await fetch(DB_ENDPOINT, {
-      method: "PUT", headers: { "Content-Type": "application/json" },
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(state)
     });
     setSyncText("متزامن لحظياً ✓");
-  } catch(e) { setSyncText("غير متصل"); }
+  } catch (e) { setSyncText("غير متصل"); }
 }
 async function pullCloud() {
   if (!isConfigured) { setSyncText("محلي فقط"); return; }
@@ -361,11 +740,13 @@ async function pullCloud() {
     if (data && (data.sections || data.payments)) {
       if (Array.isArray(data.sections)) state.sections = data.sections;
       if (Array.isArray(data.payments)) state.payments = data.payments;
-      saveLocal(); render(); setSyncText("متزامن لحظياً ✓");
+      saveLocal();
+      render();
+      setSyncText("متزامن لحظياً ✓");
     } else {
       await pushCloud();
     }
-  } catch(e) { setSyncText("غير متصل"); }
+  } catch (e) { setSyncText("غير متصل"); }
 }
 function startRealtime() {
   if (!isConfigured || typeof EventSource === "undefined") return;
@@ -377,12 +758,14 @@ function startRealtime() {
         if (p && p.data) {
           if (Array.isArray(p.data.sections)) state.sections = p.data.sections;
           if (Array.isArray(p.data.payments)) state.payments = p.data.payments;
-          saveLocal(); render(); setSyncText("متزامن لحظياً ✓");
+          saveLocal();
+          render();
+          setSyncText("متزامن لحظياً ✓");
         }
-      } catch(err) {}
+      } catch (err) {}
     });
     es.onerror = () => { es.close(); setInterval(pullCloud, 4000); };
-  } catch(e) { setInterval(pullCloud, 4000); }
+  } catch (e) { setInterval(pullCloud, 4000); }
 }
 
 function switchTab(tab) {
@@ -400,5 +783,300 @@ function toggleItem(secId, itemId) {
   const item = sec.items.find(i => i.id === itemId);
   if (!item) return;
   item.done = !item.done;
-  render(); pushCloud();
+  render();
+  pushCloud();
 }
+function deleteItem(secId, itemId) {
+  const sec = state.sections.find(s => s.id === secId);
+  if (!sec) return;
+  sec.items = sec.items.filter(i => i.id !== itemId);
+  render();
+  pushCloud();
+}
+function addItem(secId) {
+  const inp = document.getElementById("inp-" + secId);
+  const val = (inp.value || "").trim();
+  if (!val) return;
+  const sec = state.sections.find(s => s.id === secId);
+  if (!sec) return;
+  sec.items.push({ id: "i" + Date.now(), text: val, done: false });
+  inp.value = "";
+  render();
+  pushCloud();
+}
+function resetChecks() {
+  if (!confirm("هل تريد مسح جميع علامات الصح فقط؟")) return;
+  state.sections.forEach(s => (s.items || []).forEach(i => i.done = false));
+  render();
+  pushCloud();
+  showToast("تم تصفير العلامات");
+}
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  render();
+}
+
+/* عدادات الإضافة (شخص كبير / شخص صغير) */
+function changeAddCount(type, delta) {
+  if (type === "adult") addAdultCount = Math.max(0, addAdultCount + delta);
+  if (type === "child") addChildCount = Math.max(0, addChildCount + delta);
+  const aEl = document.getElementById("addAdultVal");
+  const cEl = document.getElementById("addChildVal");
+  if (aEl) aEl.textContent = addAdultCount;
+  if (cEl) cEl.textContent = addChildCount;
+  const tot = (addAdultCount * 50) + (addChildCount * 25);
+  const pEl = document.getElementById("calcPreview");
+  if (pEl) pEl.textContent = `الإجمالي المحسوب: ${tot} ريال (شخص كبير ${addAdultCount} + شخص صغير ${addChildCount})`;
+}
+
+function addPayment() {
+  const name = (document.getElementById("payName").value || "").trim();
+  if (!name) { showToast("اكتب الاسم أولاً"); return; }
+  const customAmt = parseFloat(document.getElementById("payCustomAmt").value || "0");
+  const tag = document.getElementById("payTag").value;
+  const receiver = (document.getElementById("payReceiver").value || "بوحسن").trim();
+  const amount = customAmt > 0 ? customAmt : ((addAdultCount * 50) + (addChildCount * 25));
+  if (amount <= 0) { showToast("اختر عدد الأشخاص أو أدخل مبلغاً"); return; }
+  state.payments.push({ id: "pay" + Date.now(), name, amount, adult: addAdultCount, child: addChildCount, tag, receiver });
+  addAdultCount = 1;
+  addChildCount = 0;
+  render();
+  pushCloud();
+  showToast("تم إضافة الدفعة ✓");
+}
+
+function deletePayment(id) {
+  if (!confirm("حذف هذا السجل؟")) return;
+  state.payments = state.payments.filter(p => p.id !== id);
+  render();
+  pushCloud();
+}
+
+/* عدادات التعديل */
+function openEditModal(id) {
+  const p = state.payments.find(x => x.id === id);
+  if (!p) return;
+  editingPaymentId = id;
+  editAdultCount = p.adult || 0;
+  editChildCount = p.child || 0;
+  document.getElementById("editName").value = p.name || "";
+  document.getElementById("editAmt").value = p.amount || 0;
+  document.getElementById("editTag").value = p.tag || "";
+  document.getElementById("editReceiver").value = p.receiver || "بوحسن";
+  updateEditCountersUI();
+  document.getElementById("editModal").classList.add("open");
+}
+function closeEditModal() {
+  editingPaymentId = null;
+  document.getElementById("editModal").classList.remove("open");
+}
+function changeEditCount(type, delta) {
+  if (type === "adult") editAdultCount = Math.max(0, editAdultCount + delta);
+  if (type === "child") editChildCount = Math.max(0, editChildCount + delta);
+  const tot = (editAdultCount * 50) + (editChildCount * 25);
+  document.getElementById("editAmt").value = tot > 0 ? tot : "";
+  updateEditCountersUI();
+}
+function updateEditCountersUI() {
+  document.getElementById("editAdultVal").textContent = editAdultCount;
+  document.getElementById("editChildVal").textContent = editChildCount;
+  const tot = (editAdultCount * 50) + (editChildCount * 25);
+  document.getElementById("editCalcPreview").textContent = `الحسبة التلقائية: ${tot} ريال (شخص كبير ${editAdultCount} + شخص صغير ${editChildCount})`;
+}
+function saveEditPayment() {
+  const p = state.payments.find(x => x.id === editingPaymentId);
+  if (!p) return;
+  const name = (document.getElementById("editName").value || "").trim();
+  const customAmt = parseFloat(document.getElementById("editAmt").value || "0");
+  const tag = document.getElementById("editTag").value;
+  const receiver = (document.getElementById("editReceiver").value || "بوحسن").trim();
+  if (!name) { showToast("الاسم مطلوب"); return; }
+  const amount = customAmt > 0 ? customAmt : ((editAdultCount * 50) + (editChildCount * 25));
+  if (amount <= 0) { showToast("أدخل مبلغاً صحيحاً"); return; }
+  p.name = name;
+  p.adult = editAdultCount;
+  p.child = editChildCount;
+  p.amount = amount;
+  p.tag = tag;
+  p.receiver = receiver;
+  closeEditModal();
+  render();
+  pushCloud();
+  showToast("تم حفظ التعديل ✓");
+}
+
+function buildText() {
+  if (activeTab === "checklist") {
+    let out = "*قائمة تجهيز مشتريات الرحلة والمناسبة*\n";
+    state.sections.forEach((s, idx) => {
+      out += `\n*${idx + 1}) ${s.title}:*\n`;
+      (s.items || []).forEach(i => out += `${i.done ? "✅" : "⬜"} ${i.text}\n`);
+    });
+    return out.trim();
+  } else {
+    let total = 0;
+    let out = "*كشف الأسماء التي تم دفع المبلغ*\n";
+    state.payments.forEach((p, idx) => {
+      total += Number(p.amount) || 0;
+      const lbl = tagLabel(p.tag);
+      const t = lbl ? ` [${lbl}]` : "";
+      out += `${idx + 1}) ${p.name}: ${p.amount} ريال${t}\n`;
+    });
+    out += `\n*إجمالي كامل المدفوع:* ${total.toLocaleString()} ريال`;
+    return out;
+  }
+}
+function updateWhatsAppLink() {
+  document.getElementById("waBtn").href = "https://api.whatsapp.com/send?text=" + encodeURIComponent(buildText());
+}
+function copyCurrent() {
+  const text = buildText();
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => showToast("تم النسخ!"));
+  } else {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    showToast("تم النسخ!");
+  }
+}
+
+function render() {
+  const app = document.getElementById("app");
+  if (activeTab === "checklist") {
+    let total = 0, doneCount = 0;
+    state.sections.forEach(s => (s.items || []).forEach(i => { total++; if (i.done) doneCount++; }));
+    const pct = total ? Math.round((doneCount / total) * 100) : 0;
+    document.getElementById("progressLabel").textContent = `${doneCount} / ${total} مكتمل`;
+    document.getElementById("progressPercent").textContent = `${pct}%`;
+    document.getElementById("progressFill").style.width = `${pct}%`;
+
+    let html = "";
+    state.sections.forEach(s => {
+      const items = s.items || [];
+      const sDone = items.filter(i => i.done).length;
+      const filtered = items.filter(i => currentFilter === "all" ? true : (currentFilter === "done" ? i.done : !i.done));
+      html += `<section class="card">
+        <div class="card-head">
+          <span class="card-title">${s.title}</span>
+          <span class="card-count">${sDone}/${items.length}</span>
+        </div>`;
+      filtered.forEach(i => {
+        html += `<div class="item-row ${i.done ? "done" : ""}">
+          <div class="item-main" onclick="toggleItem('${s.id}','${i.id}')">
+            <div class="check-box">${i.done ? '<svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M4 10l4 4 8-8" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ""}</div>
+            <span class="item-text">${i.text}</span>
+          </div>
+          <button class="icon-btn del-btn" onclick="deleteItem('${s.id}','${i.id}')" title="حذف">×</button>
+        </div>`;
+      });
+      html += `<div class="add-row">
+        <input class="add-input" id="inp-${s.id}" type="text" placeholder="أضف غرض جديد..." onkeydown="if(event.key==='Enter') addItem('${s.id}')">
+        <button class="add-btn" onclick="addItem('${s.id}')">+ إضافة</button>
+      </div></section>`;
+    });
+    app.innerHTML = html;
+  } else {
+    let totalPaid = 0, mrTotal = 0, msTotal = 0;
+    state.payments.forEach(p => {
+      const amt = Number(p.amount) || 0;
+      totalPaid += amt;
+      if (p.tag === "MR") mrTotal += amt;
+      if (p.tag === "MS") msTotal += amt;
+    });
+    const initTot = (addAdultCount * 50) + (addChildCount * 25);
+
+    let html = `
+      <div class="summary-box">
+        <div class="sum-item full">
+          <div class="sum-label">إجمالي كامل المدفوع (${state.payments.length} شخص)</div>
+          <div class="sum-val">${totalPaid.toLocaleString()} ريال</div>
+        </div>
+        <div class="sum-item">
+          <div class="sum-label">مجموع محمد حسن</div>
+          <div class="sum-val">${mrTotal.toLocaleString()}</div>
+        </div>
+        <div class="sum-item">
+          <div class="sum-label">مجموع مصطفى فيصل</div>
+          <div class="sum-val">${msTotal.toLocaleString()}</div>
+        </div>
+      </div>
+
+      <section class="card">
+        <div class="card-head">
+          <span class="card-title">إضافة دفعة جديدة</span>
+        </div>
+        <div class="add-form">
+          <input class="add-input" id="payName" type="text" placeholder="اسم الشخص">
+          <div class="counter-grid">
+            <div class="counter-card">
+              <div class="counter-title">شخص كبير</div>
+              <div class="counter-price">50 ريال للفرد</div>
+              <div class="counter-controls">
+                <button type="button" class="cnt-btn cnt-plus" onclick="changeAddCount('adult', 1)">+</button>
+                <span class="cnt-val" id="addAdultVal">${addAdultCount}</span>
+                <button type="button" class="cnt-btn cnt-minus" onclick="changeAddCount('adult', -1)">−</button>
+              </div>
+            </div>
+            <div class="counter-card">
+              <div class="counter-title">شخص صغير</div>
+              <div class="counter-price">25 ريال للفرد</div>
+              <div class="counter-controls">
+                <button type="button" class="cnt-btn cnt-plus" onclick="changeAddCount('child', 1)">+</button>
+                <span class="cnt-val" id="addChildVal">${addChildCount}</span>
+                <button type="button" class="cnt-btn cnt-minus" onclick="changeAddCount('child', -1)">−</button>
+              </div>
+            </div>
+          </div>
+          <div class="calc-preview" id="calcPreview">الإجمالي المحسوب: ${initTot} ريال (شخص كبير ${addAdultCount} + شخص صغير ${addChildCount})</div>
+          <div class="row-2">
+            <input class="add-input" id="payCustomAmt" type="number" min="0" placeholder="أو مبلغ مخصص">
+            <select class="add-select" id="payTag">
+              <option value="">بدون محول</option>
+              <option value="MR">محمد حسن</option>
+              <option value="MS">مصطفى فيصل</option>
+            </select>
+          </div>
+          <input class="add-input" id="payReceiver" type="text" value="بوحسن" placeholder="المستلم (مثال: بوحسن)">
+          <button class="add-btn" onclick="addPayment()">+ تسجيل الدفعة</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <span class="card-title">الأسماء التي تم دفع المبلغ</span>
+          <span class="card-count">${state.payments.length}</span>
+        </div>`;
+    state.payments.forEach((p, idx) => {
+      const badge = p.tag === "MR"
+        ? `<span class="badge badge-mr">محمد حسن</span>`
+        : (p.tag === "MS" ? `<span class="badge badge-ms">مصطفى فيصل</span>` : "");
+      const detail = (p.adult || p.child) ? `<span>شخص كبير: ${p.adult || 0} | شخص صغير: ${p.child || 0}</span>` : "";
+      html += `<div class="pay-row">
+        <div class="pay-num">${idx + 1}</div>
+        <div class="pay-info">
+          <div class="pay-name">${p.name}</div>
+          <div class="pay-meta">${badge} ${detail} <span>عند: ${p.receiver || "بوحسن"}</span></div>
+        </div>
+        <div class="pay-amt">${p.amount}</div>
+        <button class="icon-btn edit-btn" onclick="openEditModal('${p.id}')" title="تعديل">✎</button>
+        <button class="icon-btn del-btn" onclick="deletePayment('${p.id}')" title="حذف">×</button>
+      </div>`;
+    });
+    html += `</section>`;
+    app.innerHTML = html;
+  }
+  updateWhatsAppLink();
+}
+
+loadLocal();
+render();
+pullCloud().then(startRealtime);
+</script>
+</body>
+</html>
