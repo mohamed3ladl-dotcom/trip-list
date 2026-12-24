@@ -16,6 +16,8 @@
     --danger-soft: #fef2f2;
     --edit: #2563eb;
     --edit-soft: #eff6ff;
+    --warn-bg: #fff7ed;
+    --warn-tx: #c2410c;
     --text: #1e293b;
     --muted: #64748b;
     --border: #e2e8f0;
@@ -38,12 +40,13 @@
     line-height: 1.45;
   }
 
-  /* إخفاء أزرار التحكم في وضع المشاهدة فقط */
+  /* إخفاء أزرار التحكم وتفاصيل التكافل في وضع المشاهدة فقط */
   body.readonly .add-row,
   body.readonly #addPaymentCard,
   body.readonly .edit-btn,
   body.readonly .del-btn,
-  body.readonly #resetBtn {
+  body.readonly #resetBtn,
+  body.readonly .admin-only {
     display: none !important;
   }
   body.readonly .item-main {
@@ -108,8 +111,9 @@
   }
   .sum-item { background: rgba(255, 255, 255, 0.14); border-radius: 12px; padding: 11px 10px; text-align: center; }
   .sum-item.full { grid-column: 1 / -1; background: rgba(255, 255, 255, 0.18); }
+  .sum-item.secret { background: rgba(253, 224, 71, 0.18); border: 1px dashed rgba(253, 224, 71, 0.65); }
   .sum-label { font-size: 12px; opacity: 0.95; margin-bottom: 3px; font-weight: 600; }
-  .sum-val { font-size: 22px; font-weight: 800; }
+  .sum-val { font-size: 21px; font-weight: 800; }
 
   .card {
     background: var(--card); border: 1px solid var(--border);
@@ -150,11 +154,38 @@
 
   .add-row { display: flex; gap: 8px; padding: 10px 12px; background: #f8fafc; border-top: 1px solid var(--border); }
   .add-form { padding: 14px; display: flex; flex-direction: column; gap: 11px; background: #fff; }
+  .field-label { font-size: 12px; font-weight: 800; color: #334155; margin-bottom: -6px; }
   .add-input, .add-select {
     width: 100%; border: 1.5px solid #cbd5e1; border-radius: 10px;
     padding: 11px 12px; font-size: 15px; outline: none; background: #fff; color: var(--text);
   }
   .add-input:focus, .add-select:focus { border-color: var(--primary); }
+
+  .status-mini-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    background: #f1f5f9; padding: 8px; border-radius: 10px; text-align: center;
+  }
+  .sm-box { background: #fff; border-radius: 8px; padding: 6px 4px; border: 1px solid var(--border); }
+  .sm-lbl { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .sm-val { font-size: 15px; font-weight: 800; color: var(--primary-dark); }
+  .sm-val.rem { color: var(--danger); }
+
+  .new-pay-box {
+    background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px;
+    padding: 10px 12px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .new-pay-title { font-size: 12px; font-weight: 800; color: #1d4ed8; }
+
+  .admin-support-box {
+    background: var(--warn-bg);
+    border: 1.5px dashed #fdba74;
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .admin-support-title { font-size: 12px; font-weight: 800; color: var(--warn-tx); }
+  .checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--text); cursor: pointer; }
+  .checkbox-row input { width: 18px; height: 18px; accent-color: #ea580c; }
 
   .counter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .counter-card {
@@ -201,6 +232,10 @@
   .badge-mr { background: var(--mr-bg); color: var(--mr-tx); }
   .badge-ms { background: var(--ms-bg); color: var(--ms-tx); }
   .badge-ot { background: var(--ot-bg); color: var(--ot-tx); }
+  .badge-disc { background: #ffedd5; color: #c2410c; border: 1px solid #fdba74; }
+  .badge-ok { background: #dcfce7; color: #166534; }
+  .badge-rem { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+  .badge-unk { background: #f1f5f9; color: #475569; }
   .pay-amt { font-size: 16px; font-weight: 800; color: var(--primary-dark); white-space: nowrap; }
 
   .bottom-bar {
@@ -228,7 +263,7 @@
     display: none; align-items: center; justify-content: center; padding: 14px;
   }
   .modal-backdrop.open { display: flex; }
-  .modal { background: #fff; border-radius: var(--radius); width: 100%; max-width: 440px; overflow: hidden; }
+  .modal { background: #fff; border-radius: var(--radius); width: 100%; max-width: 440px; max-height: 92vh; overflow-y: auto; }
   .modal-head {
     padding: 14px 16px; background: #f8fafc; border-bottom: 1px solid var(--border);
     font-weight: 800; font-size: 16px; color: var(--primary-dark);
@@ -242,7 +277,7 @@
     <h1>الرحلة والمناسبة</h1>
     <div class="header-actions">
       <span class="sync-badge" id="syncBadge">جاري الاتصال...</span>
-      <button class="admin-btn" id="adminToggleBtn" onclick="toggleAdmin()" title="وضع الأدمن">🔒</button>
+      <button class="admin-btn" id="adminToggleBtn" onclick="toggleAdmin()" title="وضع الأدمن">🔒 سجل دخول</button>
     </div>
   </div>
   <div class="main-tabs">
@@ -271,16 +306,17 @@
   <button class="btn-reset" id="resetBtn" onclick="resetChecks()">تصفير ✓</button>
 </div>
 
-<!-- نافذة تعديل دفعة -->
+<!-- نافذة تعديل دفعة / استكمال سداد -->
 <div class="modal-backdrop" id="editModal">
   <div class="modal">
-    <div class="modal-head">تعديل بيانات الدفعة</div>
+    <div class="modal-head">تعديل / استكمال سداد الدفعة</div>
     <div class="add-form">
       <input class="add-input" id="editName" type="text" placeholder="الاسم">
+
       <div class="counter-grid">
         <div class="counter-card">
           <div class="counter-title">شخص كبير</div>
-          <div class="counter-price">50 ريال للفرد</div>
+          <div class="counter-price">100 ريال للفرد</div>
           <div class="counter-controls">
             <button type="button" class="cnt-btn cnt-plus" onclick="changeEditCount('adult', 1)">+</button>
             <span class="cnt-val" id="editAdultVal">0</span>
@@ -289,7 +325,7 @@
         </div>
         <div class="counter-card">
           <div class="counter-title">شخص صغير</div>
-          <div class="counter-price">25 ريال للفرد</div>
+          <div class="counter-price">50 ريال للفرد</div>
           <div class="counter-controls">
             <button type="button" class="cnt-btn cnt-plus" onclick="changeEditCount('child', 1)">+</button>
             <span class="cnt-val" id="editChildVal">0</span>
@@ -297,18 +333,53 @@
           </div>
         </div>
       </div>
-      <div class="calc-preview" id="editCalcPreview">الحسبة التلقائية: 0 ريال (شخص كبير 0 + شخص صغير 0)</div>
+
+      <!-- ملخص الحالة الحالي -->
+      <div class="status-mini-grid">
+        <div class="sm-box">
+          <div class="sm-lbl">المطلوب الكلّي</div>
+          <div class="sm-val" id="editExpectedVal">0</div>
+        </div>
+        <div class="sm-box">
+          <div class="sm-lbl">المسجل مسبقاً</div>
+          <div class="sm-val" id="editPrevPaidVal">0</div>
+        </div>
+        <div class="sm-box">
+          <div class="sm-lbl">المتبقي عليه</div>
+          <div class="sm-val rem" id="editRemVal">0</div>
+        </div>
+      </div>
+
+      <!-- إضافة دفعة جديدة من المتبقي فقط -->
+      <div class="new-pay-box">
+        <div class="new-pay-title">➕ دفع جزء جديد من المتبقي (اكتب المبلغ الجديد فقط)</div>
+        <input class="add-input" id="editAddPaid" type="number" min="0" placeholder="مثلاً: 100 (سيُضاف أوتوماتيك على المسجل مسبقاً)" oninput="updateEditLivePreview()">
+      </div>
+
+      <div class="admin-support-box">
+        <div class="admin-support-title">🔒 خصم / دعم / تكافل داخلي (للأدمن فقط - لا يظهر للجميع)</div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="editIsDiscounted" onchange="updateEditLivePreview()">
+          <span>تفعيل الخصم / إكمال باقي المبلغ كتكافل تلقائياً</span>
+        </label>
+        <input class="add-input" id="editDiscount" type="number" min="0" placeholder="مبلغ الخصم (يتحسب أوتوماتيك عند التفعيل)" oninput="updateEditLivePreview()">
+      </div>
+
       <div class="row-2">
-        <input class="add-input" id="editAmt" type="number" min="0" placeholder="أو مبلغ مخصص">
         <select class="add-select" id="editTag" onchange="toggleOtherInput('editTag','editCustomTag')">
           <option value="">بدون محول</option>
           <option value="MR">محمد حسن</option>
           <option value="MS">مصطفى فيصل</option>
           <option value="OTHER">اسم آخر (اكتب الاسم)</option>
         </select>
+        <input class="add-input" id="editReceiver" type="text" placeholder="المستلم">
       </div>
       <input class="add-input" id="editCustomTag" type="text" placeholder="اكتب اسم المحول الآخر..." style="display:none">
-      <input class="add-input" id="editReceiver" type="text" placeholder="المستلم">
+
+      <!-- خانة اختيارية لو حبيت تعدل المسجل مسبقاً يدوياً -->
+      <div class="field-label">تصحيح المبلغ المسجل مسبقاً (اختياري):</div>
+      <input class="add-input" id="editAmt" type="number" min="0" placeholder="المبلغ المسجل مسبقاً" oninput="updateEditLivePreview()">
+
       <div class="row-2">
         <button class="add-btn" onclick="saveEditPayment()">حفظ التعديل</button>
         <button class="cancel-btn" onclick="closeEditModal()">إلغاء</button>
@@ -320,10 +391,11 @@
 <div class="toast" id="toast"></div>
 
 <script>
-// إعدادات الأدمن ورابط Firebase
-const ADMIN_PIN = "admin123"; // غيّر الرقم السري من هنا كما تحب
+const ADMIN_PIN = "admin123";
+const ADULT_PRICE = 100;
+const CHILD_PRICE = 50;
 const FIREBASE_BASE_URL = "https://trip-a7ab8-default-rtdb.firebaseio.com";
-const DB_ENDPOINT = FIREBASE_BASE_URL.replace(/\/+$/, "") + "/trip_app_v6.json";
+const DB_ENDPOINT = FIREBASE_BASE_URL.replace(/\/+$/, "") + "/trip_app_v7.json";
 
 let isAdminUnlocked = sessionStorage.getItem("trip_admin_ok") === "1";
 
@@ -374,28 +446,41 @@ const DEFAULT_SECTIONS = [
 ];
 
 const DEFAULT_PAYMENTS = [
-  { id: "pay1", name: "حسن محمد موسى", amount: 225, adult: 0, child: 0, tag: "MR", receiver: "بوحسن" },
-  { id: "pay2", name: "علي محمد الشهيد", amount: 150, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
-  { id: "pay3", name: "عبد المنعم حسن", amount: 150, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
-  { id: "pay4", name: "عبد الله حسن عبد اللطيف", amount: 50, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
-  { id: "pay5", name: "فاطمه محمد موسى", amount: 125, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
-  { id: "pay6", name: "سارة محمد موسى", amount: 100, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
-  { id: "pay7", name: "فارس يوسف", amount: 50, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
-  { id: "pay8", name: "زهرة جمعة الأربش", amount: 150, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
-  { id: "pay9", name: "مؤيد بوفارس", amount: 100, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
-  { id: "pay10", name: "أحمد جواد الأربش", amount: 250, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
-  { id: "pay11", name: "حسن علي حسين الأربش", amount: 300, adult: 0, child: 0, tag: "MS", receiver: "بوحسن" },
-  { id: "pay12", name: "محمد عبد الله عايش", amount: 250, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
-  { id: "pay13", name: "محمد السمين", amount: 200, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
-  { id: "pay14", name: "علي محمد موسى", amount: 250, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
-  { id: "pay15", name: "د/ علي حسين ابن خالي", amount: 250, adult: 0, child: 0, tag: "MR", receiver: "بوحسن" },
-  { id: "pay16", name: "مهدي حسين الأربش", amount: 50, adult: 0, child: 0, tag: "MR", receiver: "بوحسن" },
-  { id: "pay17", name: "حسين الخال", amount: 100, adult: 0, child: 0, tag: "", receiver: "بوحسن" },
-  { id: "pay18", name: "حسن علي حسن عبد الله الأربش", amount: 50, adult: 0, child: 0, tag: "MR", receiver: "بوحسن" },
-  { id: "pay19", name: "حسن عبد الله موسى عايش", amount: 275, adult: 0, child: 0, tag: "MS", receiver: "بوحسن" },
-  { id: "pay20", name: "طاهر جمعة", amount: 275, adult: 0, child: 0, tag: "MS", receiver: "بوحسن" },
-  { id: "pay21", name: "عبد الله علي موسى الأربش", amount: 50, adult: 0, child: 0, tag: "MR", receiver: "بوحسن" },
-  { id: "pay22", name: "مصطفى فيصل", amount: 200, adult: 0, child: 0, tag: "MS", receiver: "بوحسن" }
+  { id: "pay1", name: "حسن محمد موسى", amount: 225, adult: 4, child: 1, tag: "MR", receiver: "بوحسن", discount: 0, discounted: false },
+  { id: "pay2", name: "علي محمد الشهيد", amount: 150, adult: 3, child: 0, tag: "MR", receiver: "بوحسن", discount: 0, discounted: false },
+  { id: "pay3", name: "عبد المنعم حسن الاربش", amount: 200, adult: 4, child: 0, tag: "MR", receiver: "بوحسن", discount: 0, discounted: false },
+  { id: "pay4", name: "عبد الله حسن عبد اللطيف الاربش", amount: 50, adult: 0, child: 0, tag: "MR", receiver: "بوحسن", discount: 0, discounted: false },
+  { id: "pay5", name: "فاطمه محمد موسى الاربش", amount: 125, adult: 2, child: 1, tag: "MR", receiver: "بوحسن", discount: 0, discounted: false },
+  { id: "pay6", name: "سارة محمد موسى", amount: 100, adult: 2, child: 0, tag: "MR", receiver: "بوحسن", discount: 0, discounted: false },
+  { id: "pay7", name: "فارس يوسف ياسين الاربش", amount: 50, adult: 0, child: 0, tag: "MR", receiver: "بوحسن", discount: 0, discounted: false },
+  { id: "pay8", name: "زهرة جمعة الأربش", amount: 150, adult: 3, child: 0, tag: "MR", receiver: "بوحسن", discount: 0, discounted: false },
+  { id: "pay9", name: "مؤيد بوفارس", amount: 100, adult: 2, child: 0, tag: "MR", receiver: "بوحسن", discount: 0, discounted: false },
+  { id: "pay10", name: "أحمد جواد الأربش", amount: 250, adult: 0, child: 0, tag: "MR", receiver: "بوحسن", discount: 0, discounted: false },
+  { id: "pay11", name: "حسن علي حسين الأربش", amount: 400, adult: 8, child: 0, tag: "MS", receiver: "بوفيصل برق", discount: 0, discounted: false },
+  { id: "pay12", name: "محمد عبد الله عايش", amount: 250, adult: 4, child: 2, tag: "MS", receiver: "بوفيصل", discount: 0, discounted: false },
+  { id: "pay13", name: "محمد السمين بوعلي", amount: 200, adult: 0, child: 0, tag: "MS", receiver: "بوفيصل", discount: 0, discounted: false },
+  { id: "pay14", name: "علي محمد موسى", amount: 250, adult: 0, child: 0, tag: "MS", receiver: "بوفيصل", discount: 0, discounted: false },
+  { id: "pay15", name: "د/ علي حسين ابن خالي", amount: 250, adult: 0, child: 0, tag: "MR", receiver: "بوحسن", discount: 0, discounted: false },
+  { id: "pay16", name: "مهدي حسين الأربش", amount: 50, adult: 0, child: 0, tag: "MR", receiver: "بوحسن", discount: 0, discounted: false },
+  { id: "pay17", name: "حسين الخال بوعلي", amount: 100, adult: 2, child: 0, tag: "MR", receiver: "بوحسن", discount: 0, discounted: false },
+  { id: "pay18", name: "علي جواد الاربش", amount: 75, adult: 1, child: 1, tag: "MR", receiver: "بوحسن", discount: 0, discounted: false },
+  { id: "pay19", name: "حيدر عبد الله موسى عايش الاربش", amount: 275, adult: 5, child: 1, tag: "MS", receiver: "بوفيصل.", discount: 0, discounted: false },
+  { id: "pay20", name: "طاهر جمعة", amount: 275, adult: 5, child: 1, tag: "MS", receiver: "بوفيصل", discount: 0, discounted: false },
+  { id: "pay21", name: "عبد الله د/ علي موسى الأربش", amount: 50, adult: 1, child: 0, tag: "MR", receiver: "بوحسن", discount: 0, discounted: false },
+  { id: "pay22", name: "مصطفى فيصل", amount: 250, adult: 5, child: 0, tag: "MS", receiver: "بوفيصل", discount: 0, discounted: false },
+  { id: "pay23", name: "عبدالمحسن الدوخي بوحسن", amount: 325, adult: 6, child: 1, tag: "MS", receiver: "بوفيصل", discount: 0, discounted: false },
+  { id: "pay24", name: "احمد حسن الاربش بورضا", amount: 150, adult: 3, child: 0, tag: "MR", receiver: "بوحسن", discount: 0, discounted: false },
+  { id: "pay25", name: "علي ياسين الاربش", amount: 75, adult: 1, child: 1, tag: "MR", receiver: "بوحسن", discount: 0, discounted: false },
+  { id: "pay26", name: "علي بن خالي عبدالله بوحسين", amount: 225, adult: 4, child: 1, tag: "MS", receiver: "بوفيصل", discount: 0, discounted: false },
+  { id: "pay27", name: "أحمد محمد عبد الله يوسف الأربش", amount: 50, adult: 1, child: 0, tag: "MR", receiver: "بوحسن", discount: 0, discounted: false },
+  { id: "pay28", name: "موسى عبد الله موسى عايش الأربش", amount: 150, adult: 3, child: 0, tag: "MR", receiver: "بوحسن", discount: 0, discounted: false },
+  { id: "pay29", name: "سيد احمد العوامي أمه من الأربش", amount: 50, adult: 1, child: 0, tag: "MS", receiver: "بوفيصل", discount: 0, discounted: false },
+  { id: "pay30", name: "عبد الله حسن يوسف الأربش", amount: 100, adult: 2, child: 0, tag: "MR", receiver: "بوحسن", discount: 0, discounted: false },
+  { id: "pay31", name: "الخال جواد", amount: 200, adult: 2, child: 0, tag: "MS", receiver: "2 Stc نفر", discount: 0, discounted: false },
+  { id: "pay32", name: "حسن عبد الله عايش الأربش", amount: 100, adult: 2, child: 0, tag: "MR", receiver: "بوحسن", discount: 0, discounted: false },
+  { id: "pay33", name: "علي جمعة محمد الاربش", amount: 800, adult: 8, child: 0, tag: "MR", receiver: "بوحسن", discount: 0, discounted: false },
+  { id: "pay34", name: "عبد الله عبد اللطيف الشيخ علي", amount: 200, adult: 4, child: 0, tag: "MS", receiver: "برق 2 نفر ك", discount: 0, discounted: false },
+  { id: "pay35", name: "هادي عبدالله عايش الأربش", amount: 250, adult: 2, child: 1, tag: "MS", receiver: "برق 250 نفر 2 ك 1 ص", discount: 0, discounted: false }
 ];
 
 let state = {
@@ -451,11 +536,11 @@ function showToast(msg) {
   window._t = setTimeout(() => el.style.display = "none", 2000);
 }
 function saveLocal() {
-  try { localStorage.setItem("trip_app_v6_cache", JSON.stringify(state)); } catch (e) {}
+  try { localStorage.setItem("trip_app_v7_cache", JSON.stringify(state)); } catch (e) {}
 }
 function loadLocal() {
   try {
-    const raw = localStorage.getItem("trip_app_v6_cache");
+    const raw = localStorage.getItem("trip_app_v7_cache");
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed.sections) state.sections = parsed.sections;
@@ -563,9 +648,9 @@ function changeAddCount(type, delta) {
   const cEl = document.getElementById("addChildVal");
   if (aEl) aEl.textContent = addAdultCount;
   if (cEl) cEl.textContent = addChildCount;
-  const tot = (addAdultCount * 50) + (addChildCount * 25);
+  const tot = (addAdultCount * ADULT_PRICE) + (addChildCount * CHILD_PRICE);
   const pEl = document.getElementById("calcPreview");
-  if (pEl) pEl.textContent = `الإجمالي المحسوب: ${tot} ريال (شخص كبير ${addAdultCount} + شخص صغير ${addChildCount})`;
+  if (pEl) pEl.textContent = `المطلوب المحسوب: ${tot} ريال (شخص كبير ${addAdultCount} + شخص صغير ${addChildCount})`;
 }
 
 function addPayment() {
@@ -573,14 +658,22 @@ function addPayment() {
   const name = (document.getElementById("payName").value || "").trim();
   if (!name) { showToast("اكتب الاسم أولاً"); return; }
   const customAmt = parseFloat(document.getElementById("payCustomAmt").value || "0");
+  const discount = Math.max(0, parseFloat(document.getElementById("payDiscount").value || "0"));
+  const discounted = document.getElementById("payIsDiscounted").checked || discount > 0;
   let tag = document.getElementById("payTag").value;
   if (tag === "OTHER") {
     tag = (document.getElementById("payCustomTag").value || "").trim();
   }
   const receiver = (document.getElementById("payReceiver").value || "بوحسن").trim();
-  const amount = customAmt > 0 ? customAmt : ((addAdultCount * 50) + (addChildCount * 25));
+  const expected = (addAdultCount * ADULT_PRICE) + (addChildCount * CHILD_PRICE);
+  let amount = customAmt > 0 ? customAmt : expected;
+  let finalDiscount = discount;
+  if (discounted && expected > 0 && amount < expected && finalDiscount === 0) {
+    finalDiscount = expected - amount;
+    amount = expected;
+  }
   if (amount <= 0) { showToast("اختر عدد الأشخاص أو أدخل مبلغاً"); return; }
-  state.payments.push({ id: "pay" + Date.now(), name, amount, adult: addAdultCount, child: addChildCount, tag, receiver });
+  state.payments.push({ id: "pay" + Date.now(), name, amount, adult: addAdultCount, child: addChildCount, tag, receiver, discount: finalDiscount, discounted });
   addAdultCount = 1; addChildCount = 0;
   render(); pushCloud(); showToast("تم إضافة الدفعة ✓");
 }
@@ -600,7 +693,11 @@ function openEditModal(id) {
   editAdultCount = p.adult || 0;
   editChildCount = p.child || 0;
   document.getElementById("editName").value = p.name || "";
-  document.getElementById("editAmt").value = p.amount || 0;
+  document.getElementById("editAmt").value = Math.max(0, (Number(p.amount) || 0) - (Number(p.discount) || 0));
+  document.getElementById("editAddPaid").value = "";
+  document.getElementById("editDiscount").value = p.discount || 0;
+  document.getElementById("editIsDiscounted").checked = !!(p.discounted || (p.discount && p.discount > 0));
+
   const sel = document.getElementById("editTag");
   const customInp = document.getElementById("editCustomTag");
   if (!p.tag || p.tag === "MR" || p.tag === "MS") {
@@ -613,41 +710,83 @@ function openEditModal(id) {
     customInp.style.display = "block";
   }
   document.getElementById("editReceiver").value = p.receiver || "بوحسن";
-  updateEditCountersUI();
+  updateEditLivePreview();
   document.getElementById("editModal").classList.add("open");
 }
+
 function closeEditModal() {
   editingPaymentId = null;
   document.getElementById("editModal").classList.remove("open");
 }
+
 function changeEditCount(type, delta) {
   if (type === "adult") editAdultCount = Math.max(0, editAdultCount + delta);
   if (type === "child") editChildCount = Math.max(0, editChildCount + delta);
-  const tot = (editAdultCount * 50) + (editChildCount * 25);
-  document.getElementById("editAmt").value = tot > 0 ? tot : "";
-  updateEditCountersUI();
+  updateEditLivePreview();
 }
-function updateEditCountersUI() {
+
+function updateEditLivePreview() {
   document.getElementById("editAdultVal").textContent = editAdultCount;
   document.getElementById("editChildVal").textContent = editChildCount;
-  const tot = (editAdultCount * 50) + (editChildCount * 25);
-  document.getElementById("editCalcPreview").textContent = `الحسبة التلقائية: ${tot} ريال (شخص كبير ${editAdultCount} + شخص صغير ${editChildCount})`;
+
+  const expected = (editAdultCount * ADULT_PRICE) + (editChildCount * CHILD_PRICE);
+  const prevPaid = Math.max(0, parseFloat(document.getElementById("editAmt").value || "0"));
+  const addPaid = Math.max(0, parseFloat(document.getElementById("editAddPaid").value || "0"));
+  const totalActualPaid = prevPaid + addPaid;
+
+  const checked = document.getElementById("editIsDiscounted").checked;
+  const discEl = document.getElementById("editDiscount");
+
+  let rem = expected > 0 ? Math.max(0, expected - totalActualPaid) : 0;
+  if (checked && expected > 0) {
+    discEl.value = rem;
+    rem = 0;
+  } else if (!checked) {
+    discEl.value = 0;
+  }
+
+  document.getElementById("editExpectedVal").textContent = expected;
+  document.getElementById("editPrevPaidVal").textContent = totalActualPaid;
+  document.getElementById("editRemVal").textContent = rem;
 }
+
 function saveEditPayment() {
   if (!isAdminUnlocked) return;
   const p = state.payments.find(x => x.id === editingPaymentId);
   if (!p) return;
+
   const name = (document.getElementById("editName").value || "").trim();
-  const customAmt = parseFloat(document.getElementById("editAmt").value || "0");
+  if (!name) { showToast("الاسم مطلوب"); return; }
+
+  const expected = (editAdultCount * ADULT_PRICE) + (editChildCount * CHILD_PRICE);
+  const prevPaid = Math.max(0, parseFloat(document.getElementById("editAmt").value || "0"));
+  const addPaid = Math.max(0, parseFloat(document.getElementById("editAddPaid").value || "0"));
+  const totalActualPaid = prevPaid + addPaid;
+
+  const discounted = document.getElementById("editIsDiscounted").checked;
+  let finalDiscount = 0;
+  let publicAmount = totalActualPaid;
+
+  if (discounted && expected > 0) {
+    finalDiscount = Math.max(0, expected - totalActualPaid);
+    publicAmount = totalActualPaid + finalDiscount; // يساوي المطلوب الكلّي
+  }
+
   let tag = document.getElementById("editTag").value;
   if (tag === "OTHER") {
     tag = (document.getElementById("editCustomTag").value || "").trim();
   }
   const receiver = (document.getElementById("editReceiver").value || "بوحسن").trim();
-  if (!name) { showToast("الاسم مطلوب"); return; }
-  const amount = customAmt > 0 ? customAmt : ((editAdultCount * 50) + (editChildCount * 25));
-  if (amount <= 0) { showToast("أدخل مبلغاً صحيحاً"); return; }
-  p.name = name; p.adult = editAdultCount; p.child = editChildCount; p.amount = amount; p.tag = tag; p.receiver = receiver;
+
+  p.name = name;
+  p.adult = editAdultCount;
+  p.child = editChildCount;
+  p.amount = publicAmount;
+  p.tag = tag;
+  p.receiver = receiver;
+  p.discount = finalDiscount;
+  p.discounted = discounted && finalDiscount > 0;
+
   closeEditModal();
   render(); pushCloud(); showToast("تم حفظ التعديل ✓");
 }
@@ -692,7 +831,7 @@ function render() {
   document.body.classList.toggle("readonly", !isAdminUnlocked);
   const admBtn = document.getElementById("adminToggleBtn");
   if (admBtn) {
-    admBtn.textContent = isAdminUnlocked ? "🔓سجل خروج" : "🔒سجل دخول";
+    admBtn.textContent = isAdminUnlocked ? "🔓 سجل خروج" : "🔒 سجل دخول";
     admBtn.classList.toggle("unlocked", isAdminUnlocked);
   }
 
@@ -731,14 +870,17 @@ function render() {
     });
     app.innerHTML = html;
   } else {
-    let totalPaid = 0, mrTotal = 0, msTotal = 0;
+    let totalPaid = 0, mrTotal = 0, msTotal = 0, totalDiscount = 0;
     state.payments.forEach(p => {
       const amt = Number(p.amount) || 0;
+      const disc = Number(p.discount) || 0;
       totalPaid += amt;
+      totalDiscount += disc;
       if (p.tag === "MR") mrTotal += amt;
       if (p.tag === "MS") msTotal += amt;
     });
-    const initTot = (addAdultCount * 50) + (addChildCount * 25);
+    const actualCash = Math.max(0, totalPaid - totalDiscount);
+    const initTot = (addAdultCount * ADULT_PRICE) + (addChildCount * CHILD_PRICE);
 
     let html = `
       <div class="summary-box">
@@ -754,6 +896,14 @@ function render() {
           <div class="sum-label">مجموع مصطفى فيصل</div>
           <div class="sum-val">${msTotal.toLocaleString()}</div>
         </div>
+        <div class="sum-item secret admin-only">
+          <div class="sum-label">🔒 المدفوع الفعلي (كاش/تحويل)</div>
+          <div class="sum-val">${actualCash.toLocaleString()}</div>
+        </div>
+        <div class="sum-item secret admin-only">
+          <div class="sum-label">🔒 إجمالي الخصم / التكافل</div>
+          <div class="sum-val">${totalDiscount.toLocaleString()}</div>
+        </div>
       </div>
 
       <section class="card" id="addPaymentCard">
@@ -765,7 +915,7 @@ function render() {
           <div class="counter-grid">
             <div class="counter-card">
               <div class="counter-title">شخص كبير</div>
-              <div class="counter-price">50 ريال للفرد</div>
+              <div class="counter-price">100 ريال للفرد</div>
               <div class="counter-controls">
                 <button type="button" class="cnt-btn cnt-plus" onclick="changeAddCount('adult', 1)">+</button>
                 <span class="cnt-val" id="addAdultVal">${addAdultCount}</span>
@@ -774,7 +924,7 @@ function render() {
             </div>
             <div class="counter-card">
               <div class="counter-title">شخص صغير</div>
-              <div class="counter-price">25 ريال للفرد</div>
+              <div class="counter-price">50 ريال للفرد</div>
               <div class="counter-controls">
                 <button type="button" class="cnt-btn cnt-plus" onclick="changeAddCount('child', 1)">+</button>
                 <span class="cnt-val" id="addChildVal">${addChildCount}</span>
@@ -782,9 +932,9 @@ function render() {
               </div>
             </div>
           </div>
-          <div class="calc-preview" id="calcPreview">الإجمالي المحسوب: ${initTot} ريال (شخص كبير ${addAdultCount} + شخص صغير ${addChildCount})</div>
+          <div class="calc-preview" id="calcPreview">المطلوب المحسوب: ${initTot} ريال (شخص كبير ${addAdultCount} + شخص صغير ${addChildCount})</div>
           <div class="row-2">
-            <input class="add-input" id="payCustomAmt" type="number" min="0" placeholder="أو مبلغ مخصص">
+            <input class="add-input" id="payCustomAmt" type="number" min="0" placeholder="المدفوع الآن">
             <select class="add-select" id="payTag" onchange="toggleOtherInput('payTag','payCustomTag')">
               <option value="">بدون محول</option>
               <option value="MR">محمد حسن</option>
@@ -794,6 +944,16 @@ function render() {
           </div>
           <input class="add-input" id="payCustomTag" type="text" placeholder="اكتب اسم المحول الآخر..." style="display:none">
           <input class="add-input" id="payReceiver" type="text" value="بوحسن" placeholder="المستلم (مثال: بوحسن)">
+
+          <div class="admin-support-box">
+            <div class="admin-support-title">🔒 خصم / دعم / تكافل (يظهر للأدمن فقط ولا يظهر للجميع)</div>
+            <input class="add-input" id="payDiscount" type="number" min="0" placeholder="مبلغ الخصم أو الدعم (إن وجد)">
+            <label class="checkbox-row">
+              <input type="checkbox" id="payIsDiscounted">
+              <span>تفعيل الخصم / إكمال باقي المبلغ كتكافل</span>
+            </label>
+          </div>
+
           <button class="add-btn" onclick="addPayment()">+ تسجيل الدفعة</button>
         </div>
       </section>
@@ -808,11 +968,29 @@ function render() {
       const badgeClass = p.tag === "MR" ? "badge-mr" : (p.tag === "MS" ? "badge-ms" : "badge-ot");
       const badge = lbl ? `<span class="badge ${badgeClass}">${lbl}</span>` : "";
       const detail = (p.adult || p.child) ? `<span>شخص كبير: ${p.adult || 0} | شخص صغير: ${p.child || 0}</span>` : "";
+      const disc = Number(p.discount) || 0;
+      const isDisc = !!(p.discounted && disc > 0);
+      const paid = Number(p.amount) || 0;
+      const actualPaid = Math.max(0, paid - disc);
+      const expected = ((Number(p.adult) || 0) * ADULT_PRICE) + ((Number(p.child) || 0) * CHILD_PRICE);
+      const remaining = expected > 0 ? Math.max(0, expected - paid) : 0;
+
+      let adminBadge = "";
+      if (isDisc) {
+        adminBadge = `<span class="badge badge-disc admin-only">🔒 تم الخصم: ${disc} | الفعلي: ${actualPaid}</span>`;
+      } else if (expected > 0 && remaining > 0) {
+        adminBadge = `<span class="badge badge-rem admin-only">دفع جزء (${actualPaid}) — متبقي: ${remaining} (المطلوب: ${expected})</span>`;
+      } else if (expected > 0 && remaining === 0) {
+        adminBadge = `<span class="badge badge-ok admin-only">مدفوع كامل ✓</span>`;
+      } else {
+        adminBadge = `<span class="badge badge-unk admin-only">غير محدد العدد</span>`;
+      }
+
       html += `<div class="pay-row">
         <div class="pay-num">${idx + 1}</div>
         <div class="pay-info">
           <div class="pay-name">${p.name}</div>
-          <div class="pay-meta">${badge} ${detail} <span>عند: ${p.receiver || "بوحسن"}</span></div>
+          <div class="pay-meta">${badge} ${detail} <span>عند: ${p.receiver || "بوحسن"}</span> ${adminBadge}</div>
         </div>
         <div class="pay-amt">${p.amount}</div>
         <button class="icon-btn edit-btn" onclick="openEditModal('${p.id}')" title="تعديل">✎</button>
